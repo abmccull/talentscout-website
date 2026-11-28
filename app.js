@@ -1,25 +1,153 @@
 /* ==========================================================================
-   TalentScout Marketing Site — Interactive Experiences
-   1. Live Touchline Watch Micro-Demo (Focus Tokens, Lenses, Passages, Verdict)
-   2. Decade Career-Aging Dossier (Real Documentary Portraits Age 15 -> 35)
-   3. Scout's Week Trade-Off Strip (3 Postures)
-   4. Navigation, Scroll Reveal & Dispatch Signup
+   TalentScout V2 Marketing Site — Interactive Experiences & Buzz Funnel
+   1. Interactive Above-the-Fold Hero Dossier Preview (1st -> 2nd Watch)
+   2. Viral 60-Second Scout's Eye Test (Calibration Grade + Shareable Card)
+   3. 10-Year Reckoning Aging Dossier (Defaults to Age 27 Payoff, 15 -> 35)
+   4. Scout's Week Trade-Off Strip (3 Postures)
+   5. Founding Scout Cohort Waitlist, Creator Mode, UTM Capture & Passport
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  let lastScoutScoreSummary = "";
+  let lastScoutShareCard = "";
+
+  function copyTextSafe(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function getShareUrl() {
+    if (typeof window === "undefined") return "https://talentscout.game";
+    if (/^https?:$/.test(window.location.protocol)) {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+    return "https://talentscout-website.vercel.app";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   // =========================================================================
-  // 1. LIVE TOUCHLINE WATCH MICRO-DEMO
+  // 1. INTERACTIVE ABOVE-THE-FOLD HERO DOSSIER PREVIEW
+  // =========================================================================
+
+  function initHeroDossier() {
+    const toggleBtn = document.getElementById("hero-card-toggle");
+    if (!toggleBtn) return;
+
+    let sharpened = false;
+    const stateLabel = document.getElementById("hero-card-state");
+    const badge = document.getElementById("hero-card-badge");
+    const barTouch = document.getElementById("hero-bar-touch");
+    const numTouch = document.getElementById("hero-num-touch");
+    const barComp = document.getElementById("hero-bar-comp");
+    const numComp = document.getElementById("hero-num-comp");
+    const barAcc = document.getElementById("hero-bar-acc");
+    const numAcc = document.getElementById("hero-num-acc");
+    const note = document.getElementById("hero-card-note");
+    const stamp = document.getElementById("hero-card-stamp");
+
+    function renderHeroCard() {
+      toggleBtn.setAttribute("aria-pressed", String(sharpened));
+      if (!sharpened) {
+        stateLabel.textContent = "FILE · 1ST WATCH";
+        toggleBtn.textContent = "Simulate 2nd Watch →";
+        badge.textContent = "PROVISIONAL · 38% CONF";
+        badge.className = "clarity-badge clarity-badge--fuzzy";
+
+        barTouch.style.left = "36.8%";
+        barTouch.style.width = "47.4%";
+        barTouch.classList.remove("is-sharp");
+        numTouch.textContent = "8–16 / 20";
+
+        barComp.style.left = "31.6%";
+        barComp.style.width = "52.6%";
+        barComp.classList.remove("is-sharp");
+        numComp.textContent = "7–16 / 20";
+
+        barAcc.style.left = "26.3%";
+        barAcc.style.width = "47.4%";
+        barAcc.classList.remove("is-sharp");
+        numAcc.textContent = "6–14 / 20";
+
+        note.textContent = "“Wet grass, older midfielders — still scanned twice before every pass. Too blurry to pound the table yet. Needs a second watch.”";
+        stamp.textContent = "MONITOR · LOW CERTAINTY";
+        stamp.className = "stamp-seal stamp-seal--amber";
+      } else {
+        stateLabel.textContent = "FILE · 2ND WATCH";
+        toggleBtn.textContent = "← 1st Watch";
+        badge.textContent = "SHARP EVIDENCE · 82% CONF";
+        badge.className = "clarity-badge clarity-badge--sharp";
+
+        barTouch.style.left = "63.2%";
+        barTouch.style.width = "15.8%";
+        barTouch.classList.add("is-sharp");
+        numTouch.textContent = "13–15 / 20";
+
+        barComp.style.left = "68.4%";
+        barComp.style.width = "15.8%";
+        barComp.classList.add("is-sharp");
+        numComp.textContent = "14–16 / 20";
+
+        barAcc.style.left = "42.1%";
+        barAcc.style.width = "15.8%";
+        barAcc.classList.remove("is-sharp");
+        numAcc.textContent = "9–11 / 20";
+
+        note.textContent = "“Two watches in driving rain: elite brain & composure, modest top speed. Rival scout spotted on the rail — file Trial Invite before Friday.”";
+        stamp.textContent = "INVITE TRIAL · STAKE REP";
+        stamp.className = "stamp-seal stamp-seal--sage";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      sharpened = !sharpened;
+      renderHeroCard();
+    });
+  }
+
+  // =========================================================================
+  // 2. VIRAL 60-SECOND SCOUT'S EYE TEST
   // =========================================================================
 
   const WATCH_PLAYERS = {
     bramwell: {
       id: "bramwell",
+      dossierKey: "alder",
       name: "Callum Bramwell",
       number: "#8",
+      pos: "CM",
       age: 15,
       role: "East Midlands Schools · Left-footed Deep Playmaker",
+      futureOutcomeShort: "£28M Top-Flight Captain (Season 13)",
+      futureReveal: "12 years later: Callum Bramwell outgrew his slight frame, broke out on loan at 22, and earned a £28M move to captain a First Division midfield.",
       positions: [
         { left: "47%", top: "54%" },
         { left: "56%", top: "48%" },
@@ -62,25 +190,59 @@
       },
       verdicts: {
         monitor: {
-          strong: "Measured call. With solid notes on his brain and composure, waiting risks losing him—a rival academy scout was standing ten yards down the rail.",
-          weak: "Disciplined restraint. You kept your powder dry instead of bluffing on thin evidence—schedule a follow-up in a tougher U18 fixture.",
+          strong: {
+            score: 76,
+            archetype: "CAUTIOUS EYE",
+            stampClass: "stamp-seal--amber",
+            response: "Measured read, slightly conservative. Your sharp notes proved his composure is real—waiting risks a rival academy scout snatching him first.",
+          },
+          weak: {
+            score: 72,
+            archetype: "DISCIPLINED PRO",
+            stampClass: "stamp-seal--sage",
+            response: "Smart restraint. You refused to bluff on thin evidence—schedule a second watch in a tougher fixture before sticking your name on him.",
+          },
         },
         trial: {
-          strong: "Well-calibrated recommendation. Your flagged cues back an academy trial where his slight frame can be stress-tested against older tempo.",
-          weak: "Slightly ahead of your evidence. The academy director asks why you didn’t test his physical resilience before booking a trial slot.",
+          strong: {
+            score: 94,
+            archetype: "SHARP EYE",
+            stampClass: "stamp-seal--sage",
+            response: "Elite recruitment call. Your flagged notes back a conditional academy trial where his slight frame can be stress-tested against older tempo.",
+          },
+          weak: {
+            score: 64,
+            archetype: "HUNCH SCOUT",
+            stampClass: "stamp-seal--amber",
+            response: "Right player, thin notebook. The academy director asks why you booked a trial slot without sharpening a single range first.",
+          },
         },
         tablePound: {
-          strong: "Bold, memorable call. You have enough crisp evidence to fight for him—though pounding the table at 15 puts your credibility on the line if he stalls physically.",
-          weak: "Overclaimed. Pounding the table on blurry ranges raises eyebrows in the recruitment room—one shaky trial session will cost you trust.",
+          strong: {
+            score: 88,
+            archetype: "BOLD TALENT SPOTTER",
+            stampClass: "stamp-seal--sage",
+            response: "Fearless call backed by crisp evidence. Staking your full credibility at 15 is gutsy—and when Bramwell explodes at 22, every club remembers your name.",
+          },
+          weak: {
+            score: 48,
+            archetype: "OVERCLAIMED GAMBLE",
+            stampClass: "stamp-seal--clay",
+            response: "Lucky instinct, reckless dossier. Pounding the table on blurry ranges makes directors nervous—even when the player eventually comes good.",
+          },
         },
       },
     },
     delgado: {
       id: "delgado",
+      dossierKey: "cedar",
       name: "Mateo Delgado",
       number: "#11",
+      pos: "RW",
       age: 16,
       role: "South London Cage Circuit · Direct Inverted Winger",
+      futureOutcomeShort: "Released After 3 Loans (Highlight Mirage)",
+      futureReveal: "11 years later: Once senior defenders matched Mateo Delgado’s pace, his weak decision-making proved fatal. Released after three loans to settle in the Fourth Division.",
       positions: [
         { left: "71%", top: "27%" },
         { left: "79%", top: "22%" },
@@ -114,7 +276,7 @@
         3: {
           focused: {
             technical: "Clean nutmeg near the corner flag, followed by an overhit cross straight out for a goal kick.",
-            mental: "Forces a low-percentage shot from a tight angle while chasing a highlight—decision-making under pressure is a real red flag.",
+            mental: "Forces a low-percentage shot from a tight angle while chasing a highlight—decision-making under pressure is a major red flag.",
             physical: "Still bursting past tired legs in the 82nd minute—raw physical ceiling is obvious.",
             tactical: "Never checks inside to help protect a one-goal lead; coaching receptivity will decide his career.",
           },
@@ -123,25 +285,59 @@
       },
       verdicts: {
         monitor: {
-          strong: "Sharp, mature scout’s eye. You separated blinding pace from weak decision-making—worth tracking without burning credibility early.",
-          weak: "Sensible caution. Highlight-reel wingers are the oldest trap in youth scouting; gather a mental/tactical read before committing.",
+          strong: {
+            score: 96,
+            archetype: "MIRAGE SPOTTER",
+            stampClass: "stamp-seal--sage",
+            response: "Masterclass scout’s eye! You saw right past blinding pace to spot the decision-making trap—saving your club a wasted fee and protecting your standing.",
+          },
+          weak: {
+            score: 80,
+            archetype: "CAUTIOUS PRO",
+            stampClass: "stamp-seal--sage",
+            response: "Smart caution. Flashy cage wingers are the oldest trap in youth football; holding back until you check his mental/tactical habits paid off.",
+          },
         },
         trial: {
-          strong: "Fair conditional pitch—as long as your notes explicitly flag the decision-making and defensive work-rate risks for the academy coaches.",
-          weak: "Risky trial invite. Without examining his mental or tactical lens, you may be pitching pure flair to a room that hates passengers.",
+          strong: {
+            score: 71,
+            archetype: "MEASURED GAMBLER",
+            stampClass: "stamp-seal--amber",
+            response: "Defensible conditional pitch—as long as your notes warned the academy staff about his tunnel vision and work-rate red flags.",
+          },
+          weak: {
+            score: 52,
+            archetype: "HIGHLIGHT CHASER",
+            stampClass: "stamp-seal--clay",
+            response: "Risky invite. Without checking his mental or tactical lens, you pitched pure pace to a recruitment room that hates passengers.",
+          },
         },
         tablePound: {
-          strong: "High-wire gamble. Even with clear eyes on his athletic ceiling, pounding the table despite his decision-making red flags could haunt your ledger.",
-          weak: "Classic touchline trap! You pounded the table off highlight-reel pace without testing his decision-making—expect awkward questions next season.",
+          strong: {
+            score: 44,
+            archetype: "STUBBORN GAMBLER",
+            stampClass: "stamp-seal--clay",
+            response: "Costly overclaim. Even after seeing the warning signs, pounding the table on raw speed burned two seasons of trust with the academy director.",
+          },
+          weak: {
+            score: 36,
+            archetype: "TRAPPED BY PACE",
+            stampClass: "stamp-seal--clay",
+            response: "Classic touchline trap! You pounded the table off highlight-reel bursts without checking his decision-making—and it haunted your Career Ledger.",
+          },
         },
       },
     },
     mensah: {
       id: "mensah",
+      dossierKey: "basalt",
       name: "Kwame Mensah",
       number: "#5",
+      pos: "CB",
       age: 16,
       role: "Northern District U18 · Ball-Playing Centre-Back",
+      futureOutcomeShort: "£38M Continental Title Winner",
+      futureReveal: "11 years later: Kwame Mensah anchored a promotion campaign by 22, sealed a £38M continental transfer at 27, and lifted three league titles.",
       positions: [
         { left: "25%", top: "64%" },
         { left: "32%", top: "58%" },
@@ -184,38 +380,74 @@
       },
       verdicts: {
         monitor: {
-          strong: "Conservative call. Quiet centre-backs rarely stay cheap for long once academy scouts catch their composure.",
-          weak: "Understandable—you barely focused him, so logging a monitor note avoids pretending you saw more than you did.",
+          strong: {
+            score: 68,
+            archetype: "TOO CONSERVATIVE",
+            stampClass: "stamp-seal--amber",
+            response: "You saw the quiet mastery and still hesitated—a rival scout sitting two rows behind you signed him on a free scholarship the next month.",
+          },
+          weak: {
+            score: 62,
+            archetype: "OVERLOOKED A GEM",
+            stampClass: "stamp-seal--amber",
+            response: "Quiet defenders never shout for your focus tokens—monitoring him was safe, though someone braver walked away with a £38M centre-back.",
+          },
         },
         trial: {
-          strong: "Spot-on recruitment room pitch. Your concrete evidence on his positioning, aerial command, and calm passing makes an easy sell.",
-          weak: "Promising hunch, light dossier. Academy directors will want one more focused look at his defensive reading under pressure.",
+          strong: {
+            score: 91,
+            archetype: "SHARP EYE",
+            stampClass: "stamp-seal--sage",
+            response: "Spot-on recruitment pitch. Catching a composed 16-year-old ball-playing CB before the crowd notices is textbook elite scouting.",
+          },
+          weak: {
+            score: 67,
+            archetype: "GOOD INSTINCT",
+            stampClass: "stamp-seal--amber",
+            response: "Right target, light dossier. You spotted a future £38M defender—one more focused read would have made the pitch bulletproof.",
+          },
         },
         tablePound: {
-          strong: "Statement scouting call. Backed by sharp evidence across passages, pounding the table on a composed 16-year-old ball-playing CB is how reputations are made.",
-          weak: "Too bold for the notebook. You haven’t logged enough sharp focus on #5 to justify staking your full credibility yet.",
+          strong: {
+            score: 97,
+            archetype: "LEGENDARY CALL",
+            stampClass: "stamp-seal--sage",
+            response: "Career-defining statement call! Backing a quiet 16-year-old centre-back with crisp, flagged evidence is how scouts get hired by top-flight directors.",
+          },
+          weak: {
+            score: 58,
+            archetype: "BOLD HUNCH",
+            stampClass: "stamp-seal--amber",
+            response: "Your gut nailed a £38M star—though pounding the table without narrowing his ranges left the director questioning your method.",
+          },
         },
       },
     },
+  };
+
+  const VERDICT_LABELS = {
+    monitor: "MONITOR",
+    trial: "INVITE TRIAL",
+    tablePound: "TABLE-POUND",
   };
 
   const PASSAGES = [
     {
       num: 1,
       badge: "PASSAGE 1 / 3 · BUILD-UP",
-      narration: "<strong>14’ — Build-up under press:</strong> Heavy rain slows the near flank. Click a prospect, pick a lens, and optionally lock focus before moving to Passage 2.",
+      narration: "<strong>14’ — Build-up under press:</strong> Heavy rain slows the near flank. Click a prospect, choose a lens, and lock focus to sharpen their fuzzy range.",
       path: "M 160 256 Q 245 204 302 216 T 454 112",
     },
     {
       num: 2,
       badge: "PASSAGE 2 / 3 · TRANSITION",
-      narration: "<strong>43’ — Broken midfield transition:</strong> Tempo spikes before half-time. Focused cues sharpen confidence ranges—flag decisive moments for your dossier.",
+      narration: "<strong>43’ — Broken midfield transition:</strong> Tempo spikes before half-time. Flag a decisive cue for your notebook before heading into the final spell.",
       path: "M 206 232 Q 305 186 360 192 T 505 88",
     },
     {
       num: 3,
       badge: "PASSAGE 3 / 3 · LATE PRESSURE",
-      narration: "<strong>81’ — Heavy legs, one-goal margin:</strong> Fatigue exposes real habits. Flag your strongest cue, then file your call in the recruitment room.",
+      narration: "<strong>81’ — Heavy legs, one-goal margin:</strong> Fatigue exposes real habits. Put your name behind a call below to reveal your Scout Score &amp; 10-year outcome.",
       path: "M 142 196 Q 275 162 404 168 T 536 144",
     },
   ];
@@ -225,7 +457,7 @@
     selectedLens: "technical",
     passage: 1,
     tokensLeft: 2,
-    lockedPassages: {}, // passageNum -> { playerId, lens }
+    lockedPassages: {},
     sharpened: {
       bramwell: new Set(),
       delgado: new Set(),
@@ -256,7 +488,26 @@
       lockBtn: document.getElementById("watch-lock-focus-btn"),
       nextBtn: document.getElementById("watch-next-phase-btn"),
       resetBtn: document.getElementById("watch-reset-btn"),
+      step1: document.getElementById("step-indicator-1"),
+      step2: document.getElementById("step-indicator-2"),
+      step3: document.getElementById("step-indicator-3"),
     };
+  }
+
+  function updateContextualWatchStrip(player, verdictKey, gradeObj) {
+    const eyebrow = document.getElementById("watch-callout-eyebrow");
+    const title = document.getElementById("watch-callout-title");
+    const copy = document.getElementById("watch-callout-copy");
+    if (!eyebrow || !title || !copy) return;
+
+    eyebrow.textContent = `YOUR TEST RESULT: ${gradeObj.score}% · ${gradeObj.archetype}`;
+    if (gradeObj.score >= 85) {
+      title.textContent = `You read ${player.name} like a pro—without a single 5-star bar.`;
+      copy.textContent = "Claim one of 500 Wave 1 closed playtest spots to test your eye across 22 countries—and reserve your surname in the living player pool.";
+    } else {
+      title.textContent = `Tougher without 5-star cheats, isn’t it? Run a real career in Wave 1.`;
+      copy.textContent = "Join 500 Founding Scouts for free closed playtest access, put your surname into the 22-country living world, and sharpen your eye across ten seasons.";
+    }
   }
 
   function renderWatch() {
@@ -267,8 +518,13 @@
     const player = WATCH_PLAYERS[watchState.selectedPlayer];
     const sharpSet = watchState.sharpened[player.id];
     const isCurrentPassageLocked = Boolean(watchState.lockedPassages[watchState.passage]);
+    const totalTokensSpent = 2 - watchState.tokensLeft;
 
-    // Header & tokens
+    // Step indicator progression
+    dom.step1?.classList.toggle("is-active", watchState.passage === 1 && totalTokensSpent === 0);
+    dom.step2?.classList.toggle("is-active", watchState.passage < 3 && totalTokensSpent > 0 || (watchState.passage === 2));
+    dom.step3?.classList.toggle("is-active", watchState.passage === 3);
+
     dom.phaseBadge.textContent = pInfo.badge;
     dom.passLine.setAttribute("d", pInfo.path);
     dom.narration.innerHTML = pInfo.narration;
@@ -278,7 +534,6 @@
       .join("");
     dom.tokenText.textContent = `${watchState.tokensLeft} left`;
 
-    // Update marker positions & selected state
     document.querySelectorAll(".pitch-marker").forEach((btn) => {
       const pid = btn.getAttribute("data-player");
       const pd = WATCH_PLAYERS[pid];
@@ -289,7 +544,6 @@
       btn.classList.toggle("has-moment", watchState.sharpened[pid].size > 0 || pid === "bramwell");
     });
 
-    // Update lens buttons
     document.querySelectorAll(".lens-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lens") === watchState.selectedLens));
     });
@@ -299,7 +553,7 @@
     dom.readPlayerRole.textContent = player.role;
 
     const sharpCount = sharpSet.size;
-    const confidence = Math.min(82, 28 + sharpCount * 24 + (watchState.passage - 1) * 5);
+    const confidence = Math.min(84, 28 + sharpCount * 24 + (watchState.passage - 1) * 5);
     if (sharpCount >= 2) {
       dom.readClarityBadge.textContent = `SHARP EVIDENCE · ${confidence}% CONF`;
       dom.readClarityBadge.className = "clarity-badge clarity-badge--sharp";
@@ -311,7 +565,6 @@
       dom.readClarityBadge.className = "clarity-badge clarity-badge--fuzzy";
     }
 
-    // Attribute range bars
     dom.rangeBars.innerHTML = player.baseRanges
       .map((row) => {
         const isSharp = sharpSet.has(row.lens);
@@ -331,7 +584,6 @@
       })
       .join("");
 
-    // Render observed cues up to current passage
     const cueCards = [];
     for (let p = 1; p <= watchState.passage; p++) {
       const lock = watchState.lockedPassages[p];
@@ -354,7 +606,7 @@
             <button
               type="button"
               class="btn btn--ghost btn--sm"
-              style="min-height: 30px; padding: 0.2rem 0.6rem; font-size: 0.76rem;"
+              style="min-height: 30px; padding: 0.2rem 0.6rem; font-size: 0.75rem;"
               data-flag-cue="${cueId}"
               aria-pressed="${String(flagged)}"
             >
@@ -370,10 +622,9 @@
     const flagCount = watchState.flaggedIds.size;
     dom.flaggedCount.textContent = `${flagCount} ${flagCount === 1 ? "moment" : "moments"} flagged`;
 
-    // Footer button states
     dom.lockBtn.disabled = watchState.tokensLeft <= 0 || isCurrentPassageLocked;
     dom.lockBtn.textContent = isCurrentPassageLocked
-      ? "Focus Locked for This Passage ✓"
+      ? "Focus Locked for Passage ✓"
       : watchState.tokensLeft > 0
         ? `Lock Focus on ${player.number} (${watchState.selectedLens})`
         : "No Focus Tokens Left";
@@ -383,18 +634,55 @@
       dom.nextBtn.textContent = `Next Passage (${watchState.passage + 1} / 3) →`;
       dom.verdictBox.hidden = true;
       dom.footerStatus.textContent = isCurrentPassageLocked
-        ? "Focus locked — range tightened for this lens. Flag the cue or advance to the next passage."
-        : "Choose a prospect & lens to spend a focus token, or move on to save tokens for late pressure.";
+        ? "Focus locked — range sharpened! Flag the cue or advance to the next passage."
+        : "Lock Focus to narrow fuzzy bars, or advance to save tokens for late pressure.";
     } else {
       dom.nextBtn.hidden = true;
       dom.verdictBox.hidden = false;
       dom.verdictPlayerName.textContent = player.name;
-      dom.footerStatus.textContent = "Full-time whistle. Choose a recommendation above to see how the room reads your dossier.";
+      dom.footerStatus.textContent = "Full-time whistle. File your recommendation to unlock your Scout Score & 10-year outcome.";
       if (watchState.verdictChosen) {
-        const hasStrongEvidence = sharpCount >= 1 && flagCount >= 1;
-        const outcome = player.verdicts[watchState.verdictChosen][hasStrongEvidence ? "strong" : "weak"];
+        const hasStrongEvidence = sharpCount >= 1 && (flagCount >= 1 || sharpCount >= 2);
+        const gradeObj = player.verdicts[watchState.verdictChosen][hasStrongEvidence ? "strong" : "weak"];
+        const callLabel = VERDICT_LABELS[watchState.verdictChosen];
+
+        lastScoutScoreSummary = `${player.name}: ${callLabel} | ${gradeObj.score}% ${gradeObj.archetype}`;
+        lastScoutShareCard = [
+          `TalentScout — 60-Sec Touchline Eye Test`,
+          `Prospect: ${player.name} (${player.number} ${player.pos}, Age ${player.age})`,
+          `My Call: ${callLabel} | Calibration: ${gradeObj.score}% ${gradeObj.archetype}`,
+          `10-Yr Reality: ${player.futureOutcomeShort}`,
+          `No 5-star ratings. Can you beat my eye? ${getShareUrl()}`,
+        ].join("\n");
+
+        updateContextualWatchStrip(player, watchState.verdictChosen, gradeObj);
+
         dom.verdictResult.hidden = false;
-        dom.verdictResult.innerHTML = `<strong style="color: var(--amber);">Recruitment Room Response:</strong> ${outcome}`;
+        dom.verdictResult.innerHTML = `
+          <div class="scorecard-panel">
+            <div class="scorecard-top">
+              <div>
+                <span class="mono-meta" style="color: var(--ink-muted); display: block;">SCOUT CALIBRATION SCORE</span>
+                <span class="scorecard-grade">${gradeObj.score}% · ${gradeObj.archetype}</span>
+              </div>
+              <span class="stamp-seal ${gradeObj.stampClass}">${callLabel}</span>
+            </div>
+            <p class="prose" style="font-size: 0.87rem; color: var(--ink-secondary);">${gradeObj.response}</p>
+            <div class="scorecard-future">
+              <strong style="color: var(--amber); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; display: block; margin-bottom: 0.25rem;">10-YEAR RECKONING REVEAL</strong>
+              ${player.futureReveal}
+            </div>
+            <div class="scorecard-actions">
+              <button type="button" class="btn btn--primary btn--sm" data-copy-scorecard="true">
+                Copy Scout Card to Share
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" data-inspect-dossier="${player.dossierKey}">
+                Inspect Full 20-Yr Dossier &darr;
+              </button>
+              <span class="scorecard-copy-note" id="scorecard-copy-status" aria-live="polite"></span>
+            </div>
+          </div>
+        `;
       } else {
         dom.verdictResult.hidden = true;
       }
@@ -441,6 +729,24 @@
         renderWatch();
         return;
       }
+
+      if (target.getAttribute("data-copy-scorecard") === "true" && lastScoutShareCard) {
+        copyTextSafe(lastScoutShareCard).then((ok) => {
+          const note = document.getElementById("scorecard-copy-status");
+          if (note) {
+            note.textContent = ok ? "Copied for Discord / Reddit / X ✓" : "Copy blocked — screenshot your card!";
+          }
+        });
+        return;
+      }
+
+      const inspectKey = target.getAttribute("data-inspect-dossier");
+      if (inspectKey && DOSSIERS[inspectKey]) {
+        activeDossierKey = inspectKey;
+        activeAgeIndex = 3; // Age 27 reckoning
+        renderDossier();
+        document.getElementById("follow-career")?.scrollIntoView({ behavior: "smooth" });
+      }
     });
 
     document.getElementById("watch-lock-focus-btn")?.addEventListener("click", () => {
@@ -479,7 +785,7 @@
   }
 
   // =========================================================================
-  // 2. INTERACTIVE DECADE CAREER-AGING DOSSIER
+  // 3. 10-YEAR RECKONING CAREER DOSSIER (DEFAULTS TO AGE 27 PAYOFF)
   // =========================================================================
 
   const AGES = [15, 18, 22, 27, 35];
@@ -515,13 +821,13 @@
         {
           age: 27, season: "Season 13 · Top-Flight Peak",
           club: "Westbridge United", tier: "First Division", rep: "+16 Rep · Vindicated",
-          pillText: "VINDICATED CALL", pillClass: "ledger-pill--vindicated",
+          pillText: "VINDICATED · £28M", pillClass: "ledger-pill--vindicated",
           heading: "Age 27 — £28M Move & Senior Honours",
-          body: "Captains a top-flight midfield after a £28M transfer. Your old yellowed Season 1 notebook entry surfaces in your Career Ledger—opening doors at elite recruitment rooms.",
+          body: "Captains a top-flight midfield after a £28M transfer. Your yellowed Season 1 notebook entry surfaces in your Career Ledger—opening doors at elite recruitment rooms.",
         },
         {
           age: 35, season: "Season 21 · Veteran Legacy",
-          club: "Westbridge United (Club Captain)", tier: "First Division · 410 Apps", rep: "Hall of Fame Entry",
+          club: "Westbridge United (Captain)", tier: "First Division · 410 Apps", rep: "Hall of Fame Entry",
           pillText: "CAREER DEFINING HIT", pillClass: "ledger-pill--vindicated",
           heading: "Age 35 — The Report Everyone Quotes",
           body: "Over four hundred top-division appearances later, Bramwell remains the benchmark on your CV—proof that backing evidence over early physicality beats the market.",
@@ -551,22 +857,22 @@
         {
           age: 22, season: "Season 9 · Stalled Loans",
           club: "Brampton Rovers (3rd Loan)", tier: "Third Division", rep: "-8 Rep · Overclaimed",
-          pillText: "OVERCLAIMED CONVICTION", pillClass: "ledger-pill--overclaimed",
+          pillText: "OVERCLAIMED · STALLED", pillClass: "ledger-pill--overclaimed",
           heading: "Age 22 — Released After Three Loans",
           body: "Once defenders match his pace, the missing decision-making becomes fatal. Thames Valley’s academy director remembers your Table-Pound—your access cools for two seasons.",
         },
         {
           age: 27, season: "Season 14 · Journeyman",
           club: "Eastport Albion", tier: "Fourth Division", rep: "-8 Rep Logged",
-          pillText: "CAUTIONARY LESSON", pillClass: "ledger-pill--overclaimed",
-          heading: "Age 27 — Honest Lower-League Career",
-          body: "Still a lively lower-division winger on his day, never the top-flight starter you staked your name on. Your calibration dashboard flags an overconfidence bias on pacey wingers.",
+          pillText: "OVERCLAIMED · FLOP", pillClass: "ledger-pill--overclaimed",
+          heading: "Age 27 — Honest Lower-League Reality",
+          body: "Still a lively lower-division winger on his day, never the top-flight starter you staked your name on. Your Career Ledger flags an overconfidence bias on pacey wingers.",
         },
         {
           age: 35, season: "Season 22 · Closing Chapter",
           club: "Non-League Player-Coach", tier: "Regional Semi-Pro", rep: "Permanent Ledger Note",
           pillText: "MISREAD CEILING", pillClass: "ledger-pill--overclaimed",
-          heading: "Age 35 — The Call That Made You Better",
+          heading: "Age 35 — The Miss That Made You Better",
           body: "The miss stays on your permanent record forever—not as a game-over screen, but as the season you learned never to pound the table without testing decision-making under pressure.",
         },
       ],
@@ -587,20 +893,20 @@
         {
           age: 18, season: "Season 4 · Rival Placement",
           club: "Tyne Valley FC", tier: "Second Division", rep: "Rival Credit",
-          pillText: "SIGNED BY RIVAL SCOUT", pillClass: "ledger-pill--missed",
+          pillText: "SIGNED BY RIVAL", pillClass: "ledger-pill--missed",
           heading: "Age 18 — Someone Else Kept Watching",
           body: "A rival scout who sat two rows behind you takes Mensah to Tyne Valley on a free scholarship. By November he is already training with the senior squad.",
         },
         {
           age: 22, season: "Season 8 · Breakout Starter",
           club: "Tyne Valley FC", tier: "First Division (Promoted)", rep: "Missed Opportunity",
-          pillText: "THE ONE THAT GOT AWAY", pillClass: "ledger-pill--missed",
+          pillText: "ONE THAT GOT AWAY", pillClass: "ledger-pill--missed",
           heading: "Age 22 — Promotion Anchor",
           body: "Starts thirty-six matches as Tyne Valley win promotion, topping the league in aerial duels and line-breaking passes from deep.",
         },
         {
           age: 27, season: "Season 13 · Continental Move",
-          club: "FC Nordhafen", tier: "Continental Top Flight", rep: "£38M Transfer",
+          club: "FC Nordhafen", tier: "Continental Top Flight", rep: "£38M Missed Call",
           pillText: "MISSED CALL · £38M", pillClass: "ledger-pill--missed",
           heading: "Age 27 — £38M Headline Transfer",
           body: "Your inbox surfaces your old Season 1 Pass note the morning his £38M move clears. Nobody fires you for a pass—only you know how close you were.",
@@ -617,7 +923,7 @@
   };
 
   let activeDossierKey = "alder";
-  let activeAgeIndex = 0;
+  let activeAgeIndex = 3; // Default immediately to Age 27 Reckoning!
 
   function renderDossier() {
     const d = DOSSIERS[activeDossierKey];
@@ -663,7 +969,7 @@
     document.querySelectorAll(".dossier-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         activeDossierKey = tab.getAttribute("data-dossier") || "alder";
-        activeAgeIndex = 0;
+        activeAgeIndex = 3; // Always land on the dramatic Age 27 Reckoning!
         renderDossier();
       });
     });
@@ -684,7 +990,7 @@
   }
 
   // =========================================================================
-  // 3. INTERACTIVE SCOUT'S WEEK TRADE-OFF STRIP
+  // 4. INTERACTIVE SCOUT'S WEEK TRADE-OFF STRIP
   // =========================================================================
 
   const WEEK_POSTURES = {
@@ -698,9 +1004,9 @@
         { day: "SAT", act: "Grassroots Cup", cost: "Finals watch", kind: "field" },
         { day: "SUN", act: "Recovery & Logs", cost: "-10 fatigue", kind: "rest" },
       ],
-      gain: "High discovery volume (4–6 new names uncovered across unattached pitches) and warmer local coach access.",
-      cost: "Zero desk days for filing formal reports—your sharpest leads sit unfiled while rivals circle.",
-      pressure: "Fatigue 62% (Manageable) · Runway spend £145 · Rival heat rising on existing open cases.",
+      gain: "High discovery volume (4–6 new teenagers uncovered across unattached pitches) and warmer local coach access.",
+      cost: "Zero desk days for filing formal reports—your sharpest leads sit unfiled while rival scouts circle.",
+      pressure: "Fatigue 62% (Manageable) · Runway spend £145 · Rival heat rising on open cases.",
     },
     verifier: {
       days: [
@@ -712,7 +1018,7 @@
         { day: "SAT", act: "Brief Delivery", cost: "1 day · Director room", kind: "desk" },
         { day: "SUN", act: "Full Rest", cost: "-14 fatigue", kind: "rest" },
       ],
-      gain: "Bulletproof multi-context dossier with narrowed confidence bands, verified character notes, and strong director credibility.",
+      gain: "Bulletproof dossier with narrowed attribute ranges, checked character flags, and strong academy director credibility.",
       cost: "Zero fresh discoveries this week—an expiring regional tournament 60 miles north goes completely unseen.",
       pressure: "Fatigue 38% (Sharp eye) · Runway spend £110 · High conversion chance on your flagship prospect.",
     },
@@ -726,7 +1032,7 @@
         { day: "SAT", act: "Floodlit Trial Watch", cost: "1 day · +8 fatigue", kind: "field" },
         { day: "SUN", act: "Train Travel South", cost: "No rest · +6 fatigue", kind: "field" },
       ],
-      gain: "Beats two rival scouts to a closing academy brief window and keeps cashflow moving with back-to-back filings.",
+      gain: "Beats two rival scouts to a closing academy brief window and keeps runway cashflow moving with back-to-back filings.",
       cost: "Severe fatigue (88%) clouds observation accuracy next week—raising the risk of misreading a tired prospect.",
       pressure: "Fatigue 88% (Warning!) · Runway spend £290 · High short-term leverage, brittle long-term judgment.",
     },
@@ -782,7 +1088,7 @@
   }
 
   // =========================================================================
-  // 4. MOBILE MENU, SCROLL REVEAL & DISPATCH FORM
+  // 5. NAVIGATION & SCROLL REVEAL
   // =========================================================================
 
   function initNavigation() {
@@ -822,23 +1128,51 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
 
     items.forEach((el) => observer.observe(el));
   }
 
   // =========================================================================
-  // 5. UNIFIED WAITLIST & MARKETING LIST CONTROLLER (5 SYNCHRONIZED FORMS)
+  // 6. FOUNDING SCOUT WAITLIST, UTM ATTRIBUTION & POST-SIGNUP PASSPORT
   // =========================================================================
-  // Plug in any mailing backend (Buttondown, ConvertKit, Formspree, Loops,
-  // Mailchimp proxy, or Cloudflare Worker) by setting window.TALENTSCOUT_WAITLIST_ENDPOINT
-  // before app.js loads, or replacing DEFAULT_WAITLIST_ENDPOINT below.
-  const WAITLIST_STORAGE_KEY = "talentscout_waitlist_v1";
+
+  const WAITLIST_STORAGE_KEY = "talentscout_founding_waitlist_v2";
   const DEFAULT_WAITLIST_ENDPOINT =
     typeof window !== "undefined" && /^https?:$/.test(window.location.protocol)
       ? "/api/waitlist"
       : "";
+
+  function getUtmAttribution() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utm = {};
+      const keys = [
+        ["utm_source", "source"],
+        ["utm_medium", "medium"],
+        ["utm_campaign", "campaign"],
+        ["utm_content", "content"],
+      ];
+      for (const [param, key] of keys) {
+        const val = params.get(param);
+        if (val) utm[key] = val.trim().slice(0, 96);
+      }
+      if (document.referrer) {
+        try {
+          const refHost = new URL(document.referrer).hostname;
+          if (refHost && refHost !== window.location.hostname) {
+            utm.referrer = refHost.slice(0, 96);
+          }
+        } catch {
+          // ignore malformed referrer
+        }
+      }
+      return utm;
+    } catch {
+      return {};
+    }
+  }
 
   function readSavedWaitlist() {
     try {
@@ -853,34 +1187,152 @@
     try {
       window.localStorage.setItem(WAITLIST_STORAGE_KEY, JSON.stringify(entry));
     } catch {
-      // Sandboxed preview iframes may disallow localStorage — fail silently.
+      // ignore storage errors in restricted iframes
     }
   }
 
-  function syncJoinedStateAcrossPage(email) {
+  function getWaitlistEndpoint() {
+    return (
+      (typeof window.TALENTSCOUT_WAITLIST_ENDPOINT === "string" && window.TALENTSCOUT_WAITLIST_ENDPOINT) ||
+      DEFAULT_WAITLIST_ENDPOINT
+    );
+  }
+
+  function buildShareChallengeText() {
+    if (lastScoutShareCard) return lastScoutShareCard;
+    return `Think you have a scout’s eye without 5-star potential cheats? Try the 60-second touchline test for TalentScout (PC football scouting sim): ${getShareUrl()}#try-watch`;
+  }
+
+  function renderPassportInto(slot, saved) {
+    if (!slot || !saved?.email) return;
+    slot.hidden = false;
+
+    const claimed = saved.worldSurname
+      ? `<div class="mono-meta" style="color: var(--sage); padding: 0.45rem 0.65rem; background: var(--sage-soft); border-radius: 3px;">
+           RESERVED FOR 22-COUNTRY POOL: <strong>${escapeHtml(saved.worldSurname.toUpperCase())}</strong> ✓
+         </div>`
+      : `<div style="display: flex; flex-direction: column; gap: 0.4rem;">
+           <label class="mono-meta" style="color: var(--amber);">
+             STEP 1 (OPTIONAL) · PUT YOUR SURNAME IN THE 22-COUNTRY LIVING WORLD
+           </label>
+           <div class="passport-surname-row">
+             <input
+               type="text"
+               class="dispatch-input"
+               data-surname-input
+               maxlength="32"
+               placeholder="e.g. Callaghan, Osei, Novak"
+               aria-label="Submit a surname for the 22-country living world"
+             />
+             <button type="button" class="btn btn--amber btn--sm" data-claim-surname-btn>
+               Reserve Surname
+             </button>
+           </div>
+           <span class="mono-meta" data-surname-status style="color: var(--ink-muted);">
+             Moderated &amp; fictionalized — spawns as future 15yo prospects, coaches, or rival scouts.
+           </span>
+         </div>`;
+
+    const xText = encodeURIComponent(buildShareChallengeText());
+    const xUrl = `https://twitter.com/intent/tweet?text=${xText}`;
+
+    slot.innerHTML = `
+      <div class="passport-box">
+        <div class="passport-head">
+          <h4 class="passport-title">Founding Scout Passport Active</h4>
+          <span class="stamp-seal stamp-seal--sage">WAVE 1 COHORT</span>
+        </div>
+        <p class="passport-sub">
+          Spot reserved for <strong style="color: var(--ink);">${escapeHtml(saved.email)}</strong>. We’ll send your Wave 1 Playtest key &amp; private Scout Room invite as cohorts open.
+        </p>
+        ${claimed}
+        <div class="passport-share-row">
+          <button type="button" class="btn btn--amber btn--sm" data-passport-copy>
+            Copy Challenge for Mates / Discord
+          </button>
+          <a href="${xUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+            Share on X &rarr;
+          </a>
+          <span class="mono-meta" data-passport-copy-status style="color: var(--sage); align-self: center;"></span>
+        </div>
+      </div>
+    `;
+  }
+
+  function syncJoinedStateAcrossPage(saved) {
+    if (!saved?.email) return;
     const headerBtn = document.getElementById("nav-waitlist-btn");
     if (headerBtn) {
-      headerBtn.textContent = "On the Waitlist ✓";
+      headerBtn.textContent = "Founding Scout ✓";
     }
     document.querySelectorAll("[data-waitlist-form]").forEach((form) => {
       const status = form.querySelector("[data-waitlist-status]");
       if (status && !status.textContent) {
         status.classList.remove("is-error");
-        status.textContent = `On the waitlist as ${email} — we’ll email you for Steam launch & playtests.`;
+        status.textContent = saved.worldSurname
+          ? `Wave 1 spot active for ${saved.email} · Surname "${saved.worldSurname}" reserved ✓`
+          : `Wave 1 spot active for ${saved.email} — reserve your world surname anytime.`;
+      }
+      const slot = form.querySelector("[data-passport-slot]");
+      if (slot && !slot.hidden) {
+        renderPassportInto(slot, saved);
       }
     });
   }
 
   function initWaitlistSystem() {
+    const utm = getUtmAttribution();
     const forms = document.querySelectorAll("[data-waitlist-form]");
     const backdrop = document.getElementById("waitlist-modal-backdrop");
     const closeBtn = document.getElementById("waitlist-modal-close");
     const modalEmail = document.getElementById("modal-waitlist-email");
+    const modalEyebrow = document.getElementById("waitlist-modal-eyebrow");
+    const modalTitle = document.getElementById("waitlist-modal-title");
+    const modalDesc = document.getElementById("waitlist-modal-desc");
+    const modalSubmitBtn = document.getElementById("modal-submit-btn");
+    const modalCreatorCheck = document.getElementById("modal-creator-check");
+    const modalCreatorField = document.getElementById("modal-creator-field");
+    const modalForm = document.getElementById("modal-waitlist-form");
     const mobileDrawer = document.getElementById("mobile-drawer");
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     let lastTrigger = null;
 
-    function openModal(trigger) {
+    function applyModalMode(mode) {
+      const isCreator = mode === "creator";
+      if (modalCreatorCheck) modalCreatorCheck.checked = isCreator;
+      if (modalCreatorField) modalCreatorField.hidden = !isCreator;
+      if (isCreator) {
+        if (modalEyebrow) modalEyebrow.textContent = "Creators, Streamers & Press · Preview Keys";
+        if (modalTitle) modalTitle.textContent = "Request a Creator Preview Key";
+        if (modalDesc) {
+          modalDesc.textContent = "Cover football sims on YouTube, Twitch, podcasts, or press? Drop your email and channel below for early Youth Scout preview builds & press assets.";
+        }
+        if (modalSubmitBtn) modalSubmitBtn.textContent = "Request Preview Key";
+      } else {
+        if (modalEyebrow) modalEyebrow.textContent = "Founding Scout Cohort · Wave 1 (500 Spots)";
+        if (modalTitle) modalTitle.textContent = "Claim Your Wave 1 Playtest Spot";
+        if (modalDesc) {
+          modalDesc.textContent = "Get free Wave 1 closed playtest access before Steam launch, put your surname in the 22-country living world, and lock in the Founding Early Access alert.";
+        }
+        if (modalSubmitBtn) modalSubmitBtn.textContent = "Claim Wave 1 Spot";
+      }
+
+      const saved = readSavedWaitlist();
+      const modalSlot = modalForm?.querySelector("[data-passport-slot]");
+      if (saved?.email && !isCreator && modalSlot) {
+        renderPassportInto(modalSlot, saved);
+      } else if (modalSlot && isCreator) {
+        modalSlot.hidden = true;
+      }
+    }
+
+    modalCreatorCheck?.addEventListener("change", () => {
+      if (modalCreatorField) {
+        modalCreatorField.hidden = !modalCreatorCheck.checked;
+      }
+    });
+
+    function openModal(trigger, mode) {
       if (!backdrop) return;
       lastTrigger = trigger || document.activeElement;
       if (mobileDrawer) {
@@ -888,6 +1340,7 @@
         mobileDrawer.hidden = true;
       }
       if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+      applyModalMode(mode);
       backdrop.hidden = false;
       document.body.style.overflow = "hidden";
       modalEmail?.focus();
@@ -903,7 +1356,10 @@
     }
 
     document.querySelectorAll("[data-open-waitlist]").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn));
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-open-waitlist") || "header";
+        openModal(btn, mode);
+      });
     });
 
     closeBtn?.addEventListener("click", closeModal);
@@ -917,18 +1373,86 @@
       }
     });
 
+    // Delegate Passport interactions (Surname claim & Share button) across all slots
+    document.addEventListener("click", async (event) => {
+      const copyBtn = event.target.closest("[data-passport-copy]");
+      if (copyBtn) {
+        const box = copyBtn.closest(".passport-box");
+        const note = box?.querySelector("[data-passport-copy-status]");
+        const ok = await copyTextSafe(buildShareChallengeText());
+        if (note) note.textContent = ok ? "Copied ✓" : "Copy blocked";
+        return;
+      }
+
+      const claimBtn = event.target.closest("[data-claim-surname-btn]");
+      if (claimBtn) {
+        const box = claimBtn.closest(".passport-box");
+        const input = box?.querySelector("[data-surname-input]");
+        const status = box?.querySelector("[data-surname-status]");
+        const saved = readSavedWaitlist();
+        if (!input || !status || !saved?.email) return;
+
+        const surname = input.value.trim();
+        if (surname.length < 2) {
+          status.style.color = "var(--clay)";
+          status.textContent = "Enter at least 2 letters (e.g. Callaghan, Osei, Novak).";
+          input.focus();
+          return;
+        }
+
+        claimBtn.disabled = true;
+        claimBtn.textContent = "Saving…";
+
+        try {
+          const endpoint = getWaitlistEndpoint();
+          let finalSurname = surname;
+          if (endpoint) {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                action: "claim_surname",
+                email: saved.email,
+                worldSurname: surname,
+                source: "passport",
+                interests: saved.interests || ["launch", "playtest"],
+                utm,
+              }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.error || "Could not reserve that surname.");
+            }
+            if (data.worldSurname) finalSurname = data.worldSurname;
+          }
+
+          const updated = { ...saved, worldSurname: finalSurname };
+          writeSavedWaitlist(updated);
+          syncJoinedStateAcrossPage(updated);
+          document.querySelectorAll("[data-passport-slot]").forEach((slot) => {
+            if (!slot.hidden) renderPassportInto(slot, updated);
+          });
+        } catch (err) {
+          status.style.color = "var(--clay)";
+          status.textContent = err instanceof Error ? err.message : "Could not save surname right now.";
+          claimBtn.disabled = false;
+          claimBtn.textContent = "Reserve Surname";
+        }
+      }
+    });
+
     const existing = readSavedWaitlist();
     if (existing?.email) {
-      syncJoinedStateAcrossPage(existing.email);
+      syncJoinedStateAcrossPage(existing);
     }
 
     forms.forEach((form) => {
       const emailInput = form.querySelector('input[type="email"]');
       const status = form.querySelector("[data-waitlist-status]");
       const submitBtn = form.querySelector('button[type="submit"]');
+      const passportSlot = form.querySelector("[data-passport-slot]");
       if (!emailInput || !status || !submitBtn) return;
 
-      const defaultBtnLabel = submitBtn.textContent.trim();
       const source = form.getAttribute("data-waitlist-form") || "page";
 
       form.addEventListener("submit", async (event) => {
@@ -937,7 +1461,7 @@
         const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
         if (!valid) {
-          status.textContent = "Please enter a valid email address so we can send launch & playtest updates.";
+          status.textContent = "Please enter a valid email address so we can send your Wave 1 playtest key.";
           status.classList.add("is-error");
           emailInput.focus();
           return;
@@ -946,20 +1470,26 @@
         const checkedPrefs = [...form.querySelectorAll('input[name="pref"]:checked')].map((c) => c.value);
         const interests = checkedPrefs.length > 0 ? checkedPrefs : ["launch", "playtest"];
         const honeypot = form.querySelector('input[name="company_url"]');
+        const creatorInput = form.querySelector('input[name="creatorChannel"]');
+        const creatorChannel = creatorInput ? creatorInput.value.trim() : "";
+
         const payload = {
+          action: "signup",
           email,
           source,
           interests,
+          creatorChannel,
+          scoutScore: lastScoutScoreSummary,
+          utm,
           company_url: honeypot ? honeypot.value : "",
           submittedAt: new Date().toISOString(),
         };
 
-        const endpoint =
-          (typeof window.TALENTSCOUT_WAITLIST_ENDPOINT === "string" && window.TALENTSCOUT_WAITLIST_ENDPOINT)
-          || DEFAULT_WAITLIST_ENDPOINT;
+        const defaultBtnLabel = submitBtn.textContent.trim();
+        const endpoint = getWaitlistEndpoint();
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Saving…";
+        submitBtn.textContent = "Claiming…";
 
         try {
           let alreadySubscribed = false;
@@ -976,14 +1506,24 @@
             alreadySubscribed = Boolean(data.alreadySubscribed);
           }
 
-          writeSavedWaitlist(payload);
+          const prior = readSavedWaitlist();
+          const savedRecord = {
+            ...payload,
+            worldSurname: prior?.email === email ? prior.worldSurname : "",
+          };
+          writeSavedWaitlist(savedRecord);
+
           status.classList.remove("is-error");
-          status.textContent = alreadySubscribed
-            ? `${email} is already in the notebook — you’re set for Steam launch & playtest alerts.`
-            : `Logged in the notebook — ${email} is on the waitlist for Steam launch & Youth Scout playtests.`;
+          status.textContent = interests.includes("creator")
+            ? `Creator preview request logged for ${email} — we’ll follow up directly with press & build access.`
+            : alreadySubscribed
+              ? `${email} is already in Wave 1 — your Founding Scout Passport is unlocked below.`
+              : `Wave 1 spot claimed for ${email} — reserve your surname in the 22-country world below.`;
+
           emailInput.value = "";
-          submitBtn.textContent = "Joined ✓";
-          syncJoinedStateAcrossPage(email);
+          submitBtn.textContent = "Spot Claimed ✓";
+          renderPassportInto(passportSlot, savedRecord);
+          syncJoinedStateAcrossPage(savedRecord);
 
           setTimeout(() => {
             submitBtn.disabled = false;
@@ -991,9 +1531,10 @@
           }, 2600);
         } catch (err) {
           status.classList.add("is-error");
-          status.textContent = err instanceof Error && err.message
-            ? err.message
-            : "Could not reach the signup server right now — please try again in a moment.";
+          status.textContent =
+            err instanceof Error && err.message
+              ? err.message
+              : "Could not reach the signup server right now — please try again shortly.";
           submitBtn.disabled = false;
           submitBtn.textContent = defaultBtnLabel;
         }
@@ -1003,6 +1544,7 @@
 
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
+    initHeroDossier();
     initWatchDemo();
     initDossierDemo();
     initWeekDemo();

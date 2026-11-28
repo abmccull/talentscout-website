@@ -1,16 +1,18 @@
-# TalentScout — Marketing Website & Early Access Waitlist
+# TalentScout — Marketing Website & Founding Scout Waitlist (V2)
 
-Official pre-launch marketing website for **TalentScout** (*Youth Scout Early Access*, coming soon to Steam for PC, macOS, and Linux).
+Official pre-launch marketing website and **Wave 1 Founding Scout Cohort** funnel for **TalentScout** (*Coming Soon on Steam* — PC, macOS, and Linux).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fabmccull%2Ftalentscout-website&project-name=talentscout-website&repository-name=talentscout-website)
 
 ## Highlights
 
-- **Zero-dependency Vanilla HTML / CSS / JS + Vercel Serverless Function** (`api/waitlist.js`) — deploys in ~2 seconds with no build step required.
-- **Playable Live Touchline Watch slice** (`#try-watch`) — 2 focus tokens, 4 evidence lenses, 3 passages, range tightening, cue flagging, and recruitment-room conviction feedback.
-- **Decade Career-Aging Dossier** (`#follow-career`) — 15 documentary aged portraits (Age 15 → 18 → 22 → 27 → 35) across 3 contrasting scouting outcomes.
-- **Scout's Week Trade-Off Strip** (`#the-week`) — 3 weekly postures showing discovery, fatigue, and rival pressure trade-offs.
-- **5 synchronized Waitlist & "Coming Soon on Steam" callouts** — Sticky header modal, Hero inline form, Post-Watch playtest strip, Early Access launch alert banner, and segmented Bottom Dispatch card.
+- **Zero-dependency Vanilla HTML / CSS / JS + Vercel Serverless Function** (`api/waitlist.js`) — deploys in ~2 seconds with self-hosted `.woff2` fonts (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono`, `Caveat`), strict CSP, and a bespoke `1200×630` OpenGraph/Twitter social card (`assets/og-card.png`).
+- **2-Column Game-First Hero + Interactive Live Dossier** — Toggle `1st Watch → 2nd Watch` above the fold to see fuzzy ranges sharpen in real time alongside the Wave 1 Founding Scout offer bar.
+- **Spreadsheet Manager vs. Touchline Scout Contrast** (`#contrast`) — Side-by-side category positioning built specifically for football-sim veterans.
+- **Viral 60-Second Scout's Eye Test** (`#try-watch`) — Interactive 3-passage touchline match with 2 focus tokens, 4 lenses, cue flagging, an instant **Scout Calibration Score & Archetype Stamp**, 10-year outcome reveal, and 1-click Wordle-style Discord/Reddit/X share card.
+- **10-Year Reckoning Career Dossier** (`#follow-career`) — Opens on the Age 27 verdict (`Vindicated · £28M`, `Overclaimed · Flop`, `Missed Call · £38M`) with 15 documentary aged portraits (Age `15 → 35`).
+- **Archival Warm-Paper Founding Scout Offer Dossier** (`#founding-offer`) — High-contrast 4-item value stack (Wave 1 Free Closed Playtest capped at 500 Founding Scouts, Surname in the 22-Country Living World, Founding Launch Discount Alert + All 3 Future Specializations Free, Private Scout Room & Touchline Promise).
+- **Post-Signup Founding Scout Passport & Creator Preview Route** — Unlocks surname reservation (`action: "claim_surname"`), viral challenge sharing, Creator/Press key intake (`creatorChannel`), and automatic UTM / referrer attribution.
 
 ---
 
@@ -22,7 +24,7 @@ Official pre-launch marketing website for **TalentScout** (*Youth Scout Early Ac
 3. Click **Deploy**.
 
 ### Option 2 — Connect Your Marketing List Provider (Zero Code Changes)
-All 5 forms POST to `/api/waitlist`. Add **any one** of the following in **Vercel → Project Settings → Environment Variables** and redeploy:
+All forms and surname reservations POST to `/api/waitlist` (including `worldSurname`, `creatorChannel`, `scoutScore`, and `utm` attribution). Add **any one** of the following in **Vercel → Project Settings → Environment Variables** and redeploy:
 
 | Provider | Required Vercel Environment Variables |
 |---|---|

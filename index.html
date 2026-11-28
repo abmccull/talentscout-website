@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TalentScout — Football Scouting Career Simulation | PC, Mac &amp; Linux</title>
+  <title>TalentScout — Football Scouting Career Sim | Coming Soon on Steam</title>
   <meta
     name="description"
-    content="You are not the manager. Take a notebook to the touchline, evaluate uncertain youth talent under pressure, build defensible dossiers, and live with every call across seasons. Wishlist TalentScout on Steam."
+    content="Not the manager. The eye that found them. No 5-star potential cheats, no database spoilers. Join the Wave 1 Founding Scout closed playtest for PC, Mac, and Linux."
   />
-  <meta property="og:title" content="TalentScout — You Spotted Them First. Can You Prove You Were Right?" />
+  <meta property="og:title" content="TalentScout — Not the Manager. The Eye That Found Them." />
   <meta
     property="og:description"
-    content="A football scouting career simulation about imperfect evidence, finite weeks, relationships, and the long memory of a single recommendation."
+    content="A football scouting career simulation with zero hidden potential stars or database spoilers. Join the Wave 1 closed playtest and put your surname in the 22-country living world."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TalentScout — Not the Manager. The Eye That Found Them." />
+  <meta
+    name="twitter:description"
+    content="No 5-star potential cheats. Spot unfinished 15-year-olds in the rain, stake your name, and live with the call for ten seasons. Join Wave 1 Closed Playtest."
+  />
+  <meta name="twitter:image" content="/assets/og-card.png" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -25,7 +35,7 @@
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- =====================================================================
-       Sticky Editorial Header
+       Sticky Editorial Navigation
        ===================================================================== -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
@@ -35,11 +45,11 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#premise">The Craft</a></li>
-          <li><a href="#try-watch">Try a Watch</a></li>
-          <li><a href="#follow-career">Follow a Career</a></li>
+          <li><a href="#contrast">Why Scouting</a></li>
+          <li><a href="#try-watch">60-Sec Eye Test</a></li>
+          <li><a href="#follow-career">10-Year Reckoning</a></li>
           <li><a href="#the-week">The Week</a></li>
-          <li><a href="#early-access">Early Access</a></li>
+          <li><a href="#founding-offer">Founding Offer</a></li>
         </ul>
       </nav>
 
@@ -56,7 +66,7 @@
           id="nav-waitlist-btn"
           data-open-waitlist="header"
         >
-          Join Waitlist
+          Join Wave 1 Playtest
         </button>
         <button
           type="button"
@@ -77,12 +87,12 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <ul>
-        <li><a href="#premise">The Craft</a></li>
-        <li><a href="#try-watch">Try a Watch</a></li>
-        <li><a href="#follow-career">Follow a Career</a></li>
+        <li><a href="#contrast">Why Scouting</a></li>
+        <li><a href="#try-watch">60-Sec Eye Test</a></li>
+        <li><a href="#follow-career">10-Year Reckoning</a></li>
         <li><a href="#the-week">The Week</a></li>
-        <li><a href="#early-access">Early Access</a></li>
-        <li><a href="#wishlist">Waitlist &amp; FAQ</a></li>
+        <li><a href="#founding-offer">Founding Offer</a></li>
+        <li><a href="#faq">FAQ &amp; Specs</a></li>
       </ul>
       <button
         type="button"
@@ -90,14 +100,14 @@
         style="width: 100%;"
         data-open-waitlist="mobile-drawer"
       >
-        Join the Waitlist · Coming Soon on Steam
+        Claim Wave 1 Playtest Spot · Free
       </button>
     </div>
   </header>
 
   <main id="main-content">
     <!-- ===================================================================
-         Hero — Full-Bleed British Touchline Documentary
+         HERO — 2-Column Game-First Split + Interactive Live Dossier Card
          =================================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero__media" aria-hidden="true">
@@ -112,14 +122,14 @@
         <div class="hero__scrim"></div>
       </div>
 
-      <div class="container">
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">Coming Soon on Steam &nbsp;/&nbsp; PC · macOS · Linux · Youth Scout Early Access</p>
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow hero__eyebrow">Football Scouting Career Sim &nbsp;/&nbsp; PC · Mac · Linux · Steam</p>
           <h1 id="hero-heading" class="display-title hero__title">
-            You spotted them first.<br />Can you prove you were right?
+            Not the manager.<br /><em>The eye</em> that found them.
           </h1>
           <p class="hero__lead">
-            Rain on a municipal touchline. A fifteen-year-old nobody came to watch reads the match two passes ahead of everyone else. You are not the manager. Take a notebook to the rail, build a case from imperfect evidence, and stake your name on the call.
+            No 5-star potential cheats. No database spoilers. Stand on rainy touchlines, read unfinished 15-year-olds through fog and doubt, stake your name on the call—and live with it for ten seasons.
           </p>
 
           <form
@@ -127,8 +137,9 @@
             id="hero-waitlist-form"
             data-waitlist-form="hero"
             novalidate
-            aria-label="Join the TalentScout Early Access and playtest waitlist"
+            aria-label="Claim a Wave 1 Founding Scout closed playtest spot"
           >
+            <input type="text" name="company_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="hero__waitlist-row">
               <label for="hero-waitlist-email" class="skip-link">Email address</label>
               <input
@@ -136,137 +147,249 @@
                 id="hero-waitlist-email"
                 name="email"
                 class="hero__waitlist-input"
-                placeholder="Enter your email for Steam launch &amp; playtest access"
+                placeholder="Your email for Wave 1 Playtest access"
                 autocomplete="email"
                 required
               />
               <button type="submit" class="btn btn--primary" id="hero-waitlist-submit">
-                Join Waitlist
+                Claim Wave 1 Spot
               </button>
             </div>
             <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite" style="min-height: 0;"></p>
-            <div class="hero__waitlist-meta">
-              <p class="hero__waitlist-note">
-                First alert when our Steam page &amp; closed playtests open. Zero spam.
-              </p>
+            <div data-passport-slot hidden></div>
+
+            <ul class="hero__value-ticks" aria-label="Included free for Founding Scouts">
+              <li>Free Wave 1 Closed Playtest access (capped at 500 Founding Scouts)</li>
+              <li>Put your surname in the 22-country living world + Founding credits</li>
+              <li>Launch-day discount alert + all 3 future specializations included free</li>
+            </ul>
+
+            <div class="hero__secondary-row">
               <a href="#try-watch" class="hero__secondary-link" id="hero-demo-cta">
-                Or watch one passage below &darr;
+                Think you have the eye? Take the 60-Second Test &darr;
               </a>
             </div>
           </form>
         </div>
+
+        <!-- Right Column: Interactive Live In-Game Dossier Preview -->
+        <aside class="hero-dossier" aria-label="Interactive live scouting dossier preview">
+          <div class="hero-dossier__topbar">
+            <span class="hero-dossier__tag" id="hero-card-state">FILE · 1ST WATCH</span>
+            <button type="button" class="hero-dossier__toggle" id="hero-card-toggle" aria-pressed="false">
+              Simulate 2nd Watch &rarr;
+            </button>
+          </div>
+
+          <div class="hero-dossier__profile">
+            <img
+              src="assets/portraits/alder-15.webp"
+              alt="Documentary portrait of 15-year-old prospect Callum Bramwell"
+              class="hero-dossier__portrait"
+              width="68"
+              height="68"
+            />
+            <div>
+              <h2 class="hero-dossier__name">Callum Bramwell</h2>
+              <p class="hero-dossier__sub">#8 CM · Age 15 · Northgate Schools U18</p>
+              <span class="clarity-badge clarity-badge--fuzzy" id="hero-card-badge">PROVISIONAL · 38% CONF</span>
+            </div>
+          </div>
+
+          <div class="range-bars" id="hero-card-bars" aria-live="polite">
+            <div class="range-row">
+              <span class="range-row__label">First Touch</span>
+              <div class="range-track" aria-hidden="true">
+                <div class="range-band" id="hero-bar-touch" style="left: 36.8%; width: 47.4%;"></div>
+              </div>
+              <span class="range-row__num" id="hero-num-touch">8–16 / 20</span>
+            </div>
+            <div class="range-row">
+              <span class="range-row__label">Composure</span>
+              <div class="range-track" aria-hidden="true">
+                <div class="range-band" id="hero-bar-comp" style="left: 31.6%; width: 52.6%;"></div>
+              </div>
+              <span class="range-row__num" id="hero-num-comp">7–16 / 20</span>
+            </div>
+            <div class="range-row">
+              <span class="range-row__label">Acceleration</span>
+              <div class="range-track" aria-hidden="true">
+                <div class="range-band" id="hero-bar-acc" style="left: 26.3%; width: 47.4%;"></div>
+              </div>
+              <span class="range-row__num" id="hero-num-acc">6–14 / 20</span>
+            </div>
+          </div>
+
+          <p class="hero-dossier__note" id="hero-card-note">
+            “Wet grass, older midfielders — still scanned twice before every pass. Too blurry to pound the table yet. Needs a second watch.”
+          </p>
+
+          <div class="hero-dossier__footer">
+            <span class="mono-meta" style="color: var(--ink-muted);">NO POTENTIAL STARS</span>
+            <span class="stamp-seal stamp-seal--amber" id="hero-card-stamp">MONITOR · LOW CERTAINTY</span>
+          </div>
+        </aside>
       </div>
 
       <div class="hero__strip">
         <div class="container hero__strip-grid">
           <div class="hero__fact">
-            <span class="hero__fact-label">Your Role</span>
-            <span class="hero__fact-value">Freelance Youth Scout — never the manager</span>
+            <span class="hero__fact-num">0</span>
+            <span class="hero__fact-label">Visible potential stars or database spoilers</span>
           </div>
           <div class="hero__fact">
-            <span class="hero__fact-label">Information Model</span>
-            <span class="hero__fact-value">Ranges, confidence &amp; fog — zero spoilers</span>
+            <span class="hero__fact-num">22</span>
+            <span class="hero__fact-label">Simulated countries with aging documentary portraits</span>
           </div>
           <div class="hero__fact">
-            <span class="hero__fact-label">Living World</span>
-            <span class="hero__fact-value">22 countries, aging portraits &amp; career memory</span>
+            <span class="hero__fact-num">20+ yrs</span>
+            <span class="hero__fact-label">Permanent Career Ledger remembering every call</span>
           </div>
           <div class="hero__fact">
-            <span class="hero__fact-label">Ownership</span>
-            <span class="hero__fact-value">Single-player, offline-first, no microtransactions</span>
+            <span class="hero__fact-num">500</span>
+            <span class="hero__fact-label">Wave 1 Founding Scout closed playtest cohort</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         Section 1: The Premise — Not the Manager. The Eye.
+         Section 1: "Spreadsheet Manager vs. Touchline Scout" Category Contrast
          =================================================================== -->
-    <section class="section" id="premise" aria-labelledby="premise-heading">
-      <div class="container premise-grid">
+    <section class="section" id="contrast" aria-labelledby="contrast-heading">
+      <div class="container">
         <div class="reveal">
-          <figure class="premise-figure">
-            <img
-              src="assets/scene-school-match.webp"
-              alt="A football scout in a wool coat standing on the touchline taking handwritten notes during a rainy youth match."
-              width="1120"
-              height="630"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>TOUCHLINE FIELDWORK · RAINY TUESDAY U18</span>
-              <span>NOTEBOOK FIRST, NUMBERS NEVER</span>
-            </figcaption>
-          </figure>
-          <blockquote class="premise-quote">
-            “Most football games turn finding a player into a search filter and a green bar. We built a game for the person who watches the midfielder off the ball—and keeps the old report five years later.”
-            <footer>Design Manifesto · TalentScout Games</footer>
-          </blockquote>
-        </div>
-
-        <div class="reveal">
-          <p class="eyebrow">01 / The Premise</p>
-          <h2 id="premise-heading" class="section-title">
-            You don’t pick the XI.<br />You live with your eye.
+          <p class="eyebrow">01 / Why TalentScout Exists</p>
+          <h2 id="contrast-heading" class="section-title">
+            Football games turned wonderkid hunting into a spreadsheet.
           </h2>
           <p class="subhead">
-            TalentScout strips away tactics boards and press conferences to focus relentlessly on the hardest job in football: judging unfinished human beings before the market agrees with you.
+            If your favourite part of any football sim is finding an unheralded teenager nobody else spotted—only to get pulled back into press conferences and 5-star cheat ratings—we built the game you actually wanted.
           </p>
+        </div>
 
-          <ol class="principles-list">
-            <li class="principle-item">
-              <span class="principle-num">01</span>
-              <div>
-                <h3 class="principle-title">Imperfect evidence, never a database</h3>
-                <p class="principle-copy">
-                  One rainy half of school football will not hand you a 1–20 sheet. Every reading carries a range and confidence band. Return in a harder fixture, cross-check a coach’s claim, or move before a rival takes the room.
-                </p>
+        <div class="contrast-layout reveal">
+          <div class="contrast-table" role="region" aria-label="Comparison between traditional manager sims and TalentScout">
+            <div class="contrast-head">
+              <div class="contrast-head__cell contrast-head__cell--old">Traditional Manager Sims</div>
+              <div class="contrast-head__cell contrast-head__cell--new">TalentScout · Pure Scouting Sim</div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-cell contrast-cell--old">
+                <span class="contrast-cell__k">Finding Players</span>
+                Filter a global database by 5-star potential or look up an online wonderkid list.
               </div>
-            </li>
-            <li class="principle-item">
-              <span class="principle-num">02</span>
-              <div>
-                <h3 class="principle-title">A calendar where every yes is a no</h3>
-                <p class="principle-copy">
-                  Seven days, finite petrol money, real travel fatigue, and expiring trials. Confirming one prospect means skipping another pitch across the county—while rival scouts work the same phone lines.
-                </p>
+              <div class="contrast-cell contrast-cell--new">
+                <span class="contrast-cell__k">Finding Players</span>
+                Stand on rainy touchlines, spend scarce focus tokens, and earn every clue with your own eye.
               </div>
-            </li>
-            <li class="principle-item">
-              <span class="principle-num">03</span>
-              <div>
-                <h3 class="principle-title">Recommendations that follow you for a decade</h3>
-                <p class="principle-copy">
-                  Monitor safely, invite for trial, or pound the table and stake your standing. Academy directors remember what you promised—and prospects age, develop, move, or stall in a living world long after your file is closed.
-                </p>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-cell contrast-cell--old">
+                <span class="contrast-cell__k">Player Ratings</span>
+                Exact 1–20 attribute sheets and hidden ceiling bars unlocked on autopilot.
               </div>
-            </li>
-          </ol>
+              <div class="contrast-cell contrast-cell--new">
+                <span class="contrast-cell__k">Player Ratings</span>
+                Wide provisional ranges that narrow only across repeat watches and tougher opposition.
+              </div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-cell contrast-cell--old">
+                <span class="contrast-cell__k">Your Week</span>
+                Drown in press conferences, set-piece routines, and contract renewal menus.
+              </div>
+              <div class="contrast-cell contrast-cell--new">
+                <span class="contrast-cell__k">Your Week</span>
+                Seven tight days of fieldwork: petrol budget, fatigue, coach trust, rival heat, and dossiers.
+              </div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-cell contrast-cell--old">
+                <span class="contrast-cell__k">Stakes</span>
+                Hoard twelve teenagers on frees; quietly forget the nine who never develop.
+              </div>
+              <div class="contrast-cell contrast-cell--new">
+                <span class="contrast-cell__k">Stakes</span>
+                Pound the table or play it safe—overclaiming on a mirage burns real trust with academy directors.
+              </div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-cell contrast-cell--old">
+                <span class="contrast-cell__k">Long-Term Memory</span>
+                A forgotten name sitting in the U21 reserves tab.
+              </div>
+              <div class="contrast-cell contrast-cell--new">
+                <span class="contrast-cell__k">Long-Term Memory</span>
+                A 20-year Career Ledger that surfaces your yellowed Age 15 note when he signs for £38M—or flops.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <figure class="premise-figure">
+              <img
+                src="assets/scene-school-match.webp"
+                alt="A football scout in a wool coat standing on the touchline taking handwritten notes during a rainy youth match."
+                width="1120"
+                height="630"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>RAINY TUESDAY U18 · EAST MIDLANDS</span>
+                <span>EYE FIRST, NUMBERS NEVER</span>
+              </figcaption>
+            </figure>
+            <blockquote class="premise-quote">
+              “You don’t pick the starting XI. You judge unfinished teenagers before the market agrees with you—and live with your notebook for a decade.”
+              <footer>Built for the touchline obsessive</footer>
+            </blockquote>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         Section 2: Interactive Live Touchline Watch Micro-Demo
+         Section 2: Viral Lead Magnet — "The 60-Second Scout's Eye Test"
          =================================================================== -->
     <section class="section section--alt" id="try-watch" aria-labelledby="watch-heading">
       <div class="container">
         <div class="section-header-row reveal">
           <div>
-            <p class="eyebrow eyebrow--amber">02 / Playable Slice · Live Observation</p>
+            <p class="eyebrow eyebrow--amber">02 / Playable Slice · Test Your Eye</p>
             <h2 id="watch-heading" class="section-title">
-              Try one rainy watch from the rail.
+              Think you have a scout’s eye? Grade one rainy match.
             </h2>
             <p class="subhead">
-              Pick a prospect on the pitch, choose an evidence lens, and direct your two focus tokens across three passages. Notice how focus sharpens uncertainty—while everyone else stays blurred.
+              No star ratings. Three match passages, two focus tokens, three real prospects. Sharpen your read, flag one decisive moment, and file your call to unlock your <strong>Scout Calibration Score</strong> and see what happened ten years later.
             </p>
           </div>
           <button type="button" class="btn btn--ghost btn--sm" id="watch-reset-btn">
-            Reset Watch
+            Reset Test
           </button>
         </div>
 
         <div class="watch-workbench reveal" id="watch-workbench">
+          <div class="watch-steps-bar" aria-label="How the 60-second test works">
+            <div class="watch-step is-active" id="step-indicator-1">
+              <span class="watch-step__n">1</span>
+              <span>Pick a player &amp; lens</span>
+            </div>
+            <div class="watch-step" id="step-indicator-2">
+              <span class="watch-step__n">2</span>
+              <span>Lock focus (2 tokens) &amp; flag 1 cue</span>
+            </div>
+            <div class="watch-step" id="step-indicator-3">
+              <span class="watch-step__n">3</span>
+              <span>File your call for Scout Score &amp; 10-yr reveal</span>
+            </div>
+          </div>
+
           <div class="watch-topbar">
             <div class="watch-match-meta">
               <span class="watch-match-title">Northgate Schools U18 vs. Millfield District</span>
@@ -288,27 +411,22 @@
             <div class="watch-pitch-col">
               <div class="pitch-frame" id="watch-pitch-frame" role="region" aria-label="Interactive 2D touchline pitch">
                 <svg class="pitch-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
-                  <!-- Mowed turf bands -->
                   <rect x="0" y="0" width="640" height="400" fill="#182e1f" />
                   <rect x="64" y="0" width="64" height="400" fill="#1b3423" />
                   <rect x="192" y="0" width="64" height="400" fill="#1b3423" />
                   <rect x="320" y="0" width="64" height="400" fill="#1b3423" />
                   <rect x="448" y="0" width="64" height="400" fill="#1b3423" />
                   <rect x="576" y="0" width="64" height="400" fill="#1b3423" />
-                  <!-- Pitch lines -->
-                  <g stroke="rgba(242,239,231,0.24)" stroke-width="1.6" fill="none">
+                  <g stroke="rgba(243,240,231,0.24)" stroke-width="1.6" fill="none">
                     <rect x="24" y="20" width="592" height="360" />
                     <line x1="320" y1="20" x2="320" y2="380" />
                     <circle cx="320" cy="200" r="54" />
-                    <circle cx="320" cy="200" r="3" fill="rgba(242,239,231,0.35)" />
-                    <!-- Left penalty area -->
+                    <circle cx="320" cy="200" r="3" fill="rgba(243,240,231,0.35)" />
                     <rect x="24" y="96" width="96" height="208" />
                     <rect x="24" y="144" width="36" height="112" />
-                    <!-- Right penalty area -->
                     <rect x="520" y="96" width="96" height="208" />
                     <rect x="580" y="144" width="36" height="112" />
                   </g>
-                  <!-- Dynamic pass trajectory line updated by JS -->
                   <path id="watch-pass-line" d="M 190 250 Q 280 180 390 190" stroke="#ddb777" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.72" />
                 </svg>
 
@@ -350,15 +468,15 @@
               </div>
 
               <div class="pitch-caption-bar" id="watch-scene-narration" aria-live="polite">
-                <span><strong>14’ — Build-up under press:</strong> Heavy rain slows the near flank. Click a prospect above, select a lens below, and lock focus before advancing.</span>
+                <span><strong>14’ — Build-up under press:</strong> Heavy rain slows the near flank. Click a prospect above, pick a lens below, and lock focus to cut through the fog.</span>
               </div>
 
               <div class="lens-panel">
                 <div class="lens-panel__header">
-                  <span class="eyebrow eyebrow--muted" style="margin: 0;">Select Evidence Lens</span>
-                  <span class="mono-meta" id="watch-selected-hint" style="color: var(--sage);">Target: Callum Bramwell (#8 CM, 15)</span>
+                  <span class="eyebrow eyebrow--muted" style="margin: 0;">Select What You Watch</span>
+                  <span class="mono-meta" id="watch-selected-hint" style="color: var(--sage);">Target: Callum Bramwell (#8, 15)</span>
                 </div>
-                <div class="lens-buttons" role="group" aria-label="Scouting evidence lens">
+                <div class="lens-buttons" role="group" aria-label="Scouting lens">
                   <button type="button" class="lens-btn" data-lens="technical" aria-pressed="true">Technical</button>
                   <button type="button" class="lens-btn" data-lens="mental" aria-pressed="false">Mental</button>
                   <button type="button" class="lens-btn" data-lens="physical" aria-pressed="false">Physical</button>
@@ -367,12 +485,12 @@
               </div>
             </div>
 
-            <!-- Right: Provisional Readings + Noticed Moments + Verdict -->
+            <!-- Right: Provisional Readings + Noticed Moments + Viral Verdict -->
             <div class="watch-feed-col">
               <div class="scout-read-card" aria-live="polite">
                 <div class="scout-read-header">
                   <span class="scout-read-player" id="read-player-name">Callum Bramwell · Age 15</span>
-                  <span class="clarity-badge clarity-badge--fuzzy" id="read-clarity-badge">PROVISIONAL · 34% CONF</span>
+                  <span class="clarity-badge clarity-badge--fuzzy" id="read-clarity-badge">PROVISIONAL · 28% CONF</span>
                 </div>
                 <div class="mono-meta" id="read-player-role" style="color: var(--ink-muted);">
                   East Midlands Schools · Left-footed Deep Playmaker
@@ -381,33 +499,33 @@
               </div>
 
               <div>
-                <div class="lens-panel__header" style="margin-bottom: 0.6rem;">
-                  <span class="eyebrow eyebrow--muted" style="margin: 0;">What You Noticed</span>
+                <div class="lens-panel__header" style="margin-bottom: 0.55rem;">
+                  <span class="eyebrow eyebrow--muted" style="margin: 0;">Your Notebook Cues</span>
                   <span class="mono-meta" id="watch-flagged-count" style="color: var(--amber);">0 moments flagged</span>
                 </div>
                 <div class="cue-list" id="watch-cue-list" aria-live="polite"></div>
               </div>
 
               <div class="verdict-box" id="watch-verdict-box" hidden>
-                <span class="eyebrow eyebrow--amber" style="margin: 0 0 0.35rem;">Full-Time · File Your Call</span>
-                <p class="prose" style="font-size: 0.88rem;">
-                  Put your name behind a recommendation for <strong id="verdict-player-name" style="color: var(--ink);">Callum Bramwell</strong> based only on what you actually observed.
+                <span class="eyebrow eyebrow--amber" style="margin: 0 0 0.35rem;">Full-Time Whistle · Put Your Name On It</span>
+                <p class="prose" style="font-size: 0.86rem;">
+                  File your call for <strong id="verdict-player-name" style="color: var(--ink);">Callum Bramwell</strong> based only on what you observed—then see your Calibration Score and 10-year outcome.
                 </p>
                 <div class="verdict-buttons">
                   <button type="button" class="btn btn--ghost btn--sm" data-verdict="monitor">Monitor</button>
-                  <button type="button" class="btn btn--secondary btn--sm" data-verdict="trial">Invite for Trial</button>
+                  <button type="button" class="btn btn--secondary btn--sm" data-verdict="trial">Invite Trial</button>
                   <button type="button" class="btn btn--amber btn--sm" data-verdict="tablePound">Table-Pound</button>
                 </div>
-                <div class="verdict-result" id="watch-verdict-result" hidden></div>
+                <div id="watch-verdict-result" hidden></div>
               </div>
             </div>
           </div>
 
           <div class="watch-footer">
             <div class="mono-meta" id="watch-footer-status" style="color: var(--ink-muted);">
-              Tip: Focus a player &amp; lens to lock sharper evidence, or advance without spending a token.
+              Tip: Lock Focus to narrow this player’s fuzzy range, or advance to save tokens for late pressure.
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
               <button type="button" class="btn btn--secondary btn--sm" id="watch-lock-focus-btn">
                 Lock Focus (1 Token)
               </button>
@@ -418,18 +536,19 @@
           </div>
         </div>
 
-        <!-- Mid-page Callout #1: Closed Playtest Waitlist -->
+        <!-- Contextual Post-Watch Callout (Dynamically personalized once they grade a player!) -->
         <aside class="waitlist-callout reveal" id="watch-waitlist-strip" aria-labelledby="watch-callout-title">
           <div>
-            <p class="eyebrow eyebrow--amber" style="margin: 0;">Closed Playtest Waves · Coming Soon on Steam</p>
+            <p class="eyebrow eyebrow--amber" id="watch-callout-eyebrow" style="margin: 0;">Wave 1 Closed Playtest · 500 Founding Scouts</p>
             <h3 id="watch-callout-title" class="waitlist-callout__title">
-              Want the full Youth Scout build before launch?
+              Ready to run a real 10-season career without star ratings?
             </h3>
-            <p class="waitlist-callout__copy">
-              We’re inviting football-sim fans in waves to test live observation, scouting math, and multi-season balance. Drop your email to get in line.
+            <p class="waitlist-callout__copy" id="watch-callout-copy">
+              Claim a free Wave 1 closed playtest spot to play the full Youth Scout career before Steam Early Access—and put your surname in the 22-country living world.
             </p>
           </div>
-          <form class="waitlist-callout__form" id="watch-waitlist-form" data-waitlist-form="playtest-strip" novalidate>
+          <form class="waitlist-callout__form" id="watch-waitlist-form" data-waitlist-form="eye-test-strip" novalidate>
+            <input type="text" name="company_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="dispatch-input-row">
               <label for="watch-waitlist-email" class="skip-link">Email address</label>
               <input
@@ -442,44 +561,45 @@
                 required
               />
               <button type="submit" class="btn btn--amber">
-                Join Playtest Waitlist
+                Claim Playtest Spot
               </button>
             </div>
-            <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite" style="min-height: 1.1rem;"></p>
+            <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite"></p>
+            <div data-passport-slot hidden></div>
           </form>
         </aside>
       </div>
     </section>
 
     <!-- ===================================================================
-         Section 3: Interactive Decade Career-Aging Dossier
+         Section 3: The 10-Year Reckoning Dossier (Opens on Age 27 Payoff!)
          =================================================================== -->
     <section class="section" id="follow-career" aria-labelledby="career-heading">
       <div class="container">
         <div class="section-header-row reveal">
           <div>
-            <p class="eyebrow">03 / The Long Memory</p>
+            <p class="eyebrow">03 / The 10-Year Reckoning</p>
             <h2 id="career-heading" class="section-title">
               A fifteen-year-old’s report comes due at twenty-seven.
             </h2>
             <p class="subhead">
-              Every discovered prospect grows up in a living 22-country football world—aging visually through documentary portraits while your original notebook verdict waits to be vindicated, humbled, or haunted.
+              Every prospect ages visually through documentary portraits inside a 22-country living world—while your yellowed Age 15 notebook call waits to be vindicated, humbled, or haunted.
             </p>
           </div>
         </div>
 
-        <div class="dossier-selector reveal" role="tablist" aria-label="Select prospect career dossier">
+        <div class="dossier-selector reveal" role="tablist" aria-label="Select prospect career outcome">
           <button type="button" class="dossier-tab" role="tab" id="tab-alder" data-dossier="alder" aria-selected="true">
             <span class="dossier-tab__name">Callum Bramwell</span>
-            <span class="dossier-tab__arc">CM · Vindicated Late-Bloomer</span>
+            <span class="dossier-tab__arc">CM · Vindicated £28M Captain</span>
           </button>
           <button type="button" class="dossier-tab" role="tab" id="tab-cedar" data-dossier="cedar" aria-selected="false">
             <span class="dossier-tab__name">Mateo Delgado</span>
-            <span class="dossier-tab__arc">RW · Overclaimed Mirage</span>
+            <span class="dossier-tab__arc">RW · Overclaimed Highlight Mirage</span>
           </button>
           <button type="button" class="dossier-tab" role="tab" id="tab-basalt" data-dossier="basalt" aria-selected="false">
             <span class="dossier-tab__name">Kwame Mensah</span>
-            <span class="dossier-tab__arc">CB · The One You Passed On</span>
+            <span class="dossier-tab__arc">CB · Passed On · £38M Regret</span>
           </button>
         </div>
 
@@ -487,30 +607,30 @@
           <div class="portrait-column">
             <div class="portrait-frame">
               <img
-                src="assets/portraits/alder-15.webp"
-                alt="Documentary portrait of Callum Bramwell at age 15"
+                src="assets/portraits/alder-27.webp"
+                alt="Documentary portrait of Callum Bramwell at age 27"
                 id="dossier-portrait-img"
                 width="300"
                 height="300"
               />
-              <span class="portrait-stamp" id="dossier-age-stamp">AGE 15 · SEASON 1</span>
+              <span class="portrait-stamp" id="dossier-age-stamp">AGE 27 · SEASON 13</span>
             </div>
             <div class="portrait-meta">
               <div>
                 <span class="portrait-meta__k">CURRENT CLUB</span>
-                <span class="portrait-meta__v" id="dossier-club">Northgate Schools U18</span>
+                <span class="portrait-meta__v" id="dossier-club">Westbridge United</span>
               </div>
               <div>
-                <span class="portrait-meta__k">YOUR ORIGINAL CALL</span>
+                <span class="portrait-meta__k">YOUR AGE 15 CALL</span>
                 <span class="portrait-meta__v" id="dossier-call">Invite for Trial</span>
               </div>
               <div>
                 <span class="portrait-meta__k">DIVISION TIER</span>
-                <span class="portrait-meta__v" id="dossier-tier">Grassroots Youth</span>
+                <span class="portrait-meta__v" id="dossier-tier">First Division</span>
               </div>
               <div>
-                <span class="portrait-meta__k">REPUTATION IMPACT</span>
-                <span class="portrait-meta__v" id="dossier-rep">Pending</span>
+                <span class="portrait-meta__k">LEDGER IMPACT</span>
+                <span class="portrait-meta__v" id="dossier-rep">+16 Rep · Vindicated</span>
               </div>
             </div>
           </div>
@@ -520,18 +640,18 @@
               <div class="dossier-headline-row">
                 <div>
                   <h3 class="dossier-player-name" id="dossier-name">Callum Bramwell</h3>
-                  <p class="dossier-subline" id="dossier-subline">Central Midfielder · English · First seen in Week 4, Season 1</p>
+                  <p class="dossier-subline" id="dossier-subline">Central Midfielder · English · First seen Week 4, Season 1</p>
                 </div>
-                <span class="ledger-pill ledger-pill--pending" id="dossier-ledger-pill">AWAITING OUTCOME</span>
+                <span class="ledger-pill ledger-pill--vindicated" id="dossier-ledger-pill">VINDICATED · £28M</span>
               </div>
 
-              <div class="dossier-notes-grid" style="margin-top: 1.35rem;">
-                <div class="dossier-note-block">
-                  <h4>Archived Notebook Entry (Age 15)</h4>
+              <div class="dossier-notes-grid">
+                <div class="dossier-note-block dossier-note-block--archive">
+                  <h4>Your Archived Age 15 Notebook Entry</h4>
                   <p class="dossier-archive-quote" id="dossier-original-note"></p>
                 </div>
                 <div class="dossier-note-block">
-                  <h4 id="dossier-chapter-heading">What Happened at Age 15</h4>
+                  <h4 id="dossier-chapter-heading">Age 27 — £28M Move &amp; Senior Honours</h4>
                   <p id="dossier-chapter-body"></p>
                 </div>
               </div>
@@ -540,9 +660,9 @@
             <div class="age-timeline">
               <div class="age-timeline__top">
                 <label for="dossier-age-slider" class="eyebrow eyebrow--muted" style="margin: 0;">
-                  Scrub Career Timeline
+                  Scrub Career Timeline (Age 15 &rarr; 35)
                 </label>
-                <span class="mono-meta" id="dossier-season-label" style="color: var(--sage);">Season 1 · Grassroots</span>
+                <span class="mono-meta" id="dossier-season-label" style="color: var(--sage);">Season 13 · Top-Flight Peak</span>
               </div>
               <input
                 type="range"
@@ -551,14 +671,14 @@
                 min="0"
                 max="4"
                 step="1"
-                value="0"
+                value="3"
                 aria-label="Scrub player career age from 15 to 35"
               />
               <div class="age-stops" role="group" aria-label="Jump to career age">
-                <button type="button" class="age-stop" data-age-idx="0" aria-pressed="true">Age 15</button>
+                <button type="button" class="age-stop" data-age-idx="0" aria-pressed="false">Age 15</button>
                 <button type="button" class="age-stop" data-age-idx="1" aria-pressed="false">Age 18</button>
                 <button type="button" class="age-stop" data-age-idx="2" aria-pressed="false">Age 22</button>
-                <button type="button" class="age-stop" data-age-idx="3" aria-pressed="false">Age 27</button>
+                <button type="button" class="age-stop" data-age-idx="3" aria-pressed="true">Age 27</button>
                 <button type="button" class="age-stop" data-age-idx="4" aria-pressed="false">Age 35</button>
               </div>
             </div>
@@ -568,7 +688,7 @@
     </section>
 
     <!-- ===================================================================
-         Section 4: The Venues & Interactive Scout's Week Planner
+         Section 4: The Venues & Interactive 7-Day Scout's Week Trade-Off
          =================================================================== -->
     <section class="section section--alt" id="the-week" aria-labelledby="week-heading">
       <div class="container">
@@ -579,7 +699,7 @@
               Where you spend Tuesday changes who reaches the room on Friday.
             </h2>
             <p class="subhead">
-              Work cage pitches, academy observation galleries, and late-night desks—balancing fuel, fatigue, relationships, and rival pressure across a seven-day strip.
+              Work floodlit cage pitches, academy viewing galleries, and late-night desks—balancing fuel money, fatigue, coach trust, and rival pressure across a single seven-day strip.
             </p>
           </div>
         </div>
@@ -598,9 +718,9 @@
             </div>
             <figcaption class="venue-plate__body">
               <span class="venue-plate__tag">Cage &amp; Street Sessions</span>
-              <h3 class="venue-plate__title">Find raw instinct before clubs arrive</h3>
+              <h3 class="venue-plate__title">Spot raw instinct before clubs arrive</h3>
               <p class="venue-plate__text">
-                Unstructured small-sided play surfaces close control and bravery early—but offers zero tactical proof until you bring the player into an eleven-a-side test.
+                Small-sided concrete games expose bravery and close control early—but give you zero eleven-a-side tactical proof until you get him into a proper trial.
               </p>
             </figcaption>
           </figure>
@@ -617,10 +737,10 @@
               />
             </div>
             <figcaption class="venue-plate__body">
-              <span class="venue-plate__tag">Academy Trials &amp; Contacts</span>
+              <span class="venue-plate__tag">Academy Rooms &amp; Contacts</span>
               <h3 class="venue-plate__title">Work through people, not menus</h3>
               <p class="venue-plate__text">
-                Coaches, agents, and academy staff remember whether you kept your word. High trust opens quiet doors; broken promises and careless leaks shut you out.
+                Youth coaches, agents, and academy directors remember whether you kept your word. High trust opens quiet doors; broken promises freeze you out.
               </p>
             </figcaption>
           </figure>
@@ -629,7 +749,7 @@
             <div class="venue-plate__media">
               <img
                 src="assets/scene-scout-desk.webp"
-                alt="A scout's oak desk at night lit by a green banker's lamp with an open pencil-sketched tactical notebook, mechanical stopwatch, tea mug, and rain-streaked window overlooking pitch floodlights."
+                alt="A scout's oak desk at night lit by a green banker's lamp with an open pencil-sketched tactical notebook, stopwatch, tea mug, and rain-streaked window overlooking pitch floodlights."
                 class="venue-plate__img"
                 width="1120"
                 height="630"
@@ -638,19 +758,18 @@
             </div>
             <figcaption class="venue-plate__body">
               <span class="venue-plate__tag">The Desk &amp; Case Room</span>
-              <h3 class="venue-plate__title">Turn fragments into a defensible case</h3>
+              <h3 class="venue-plate__title">Turn fragments into a call that holds up</h3>
               <p class="venue-plate__text">
-                Connect live moments, source context, projected role fit, material risks, and conviction level into a report an academy director can actually act on.
+                Tie your flagged moments, source intel, role fit, and red flags into a recommendation an academy director is willing to risk money on.
               </p>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Interactive Weekly Planner Trade-Off Preview -->
         <div class="planner-box reveal" id="planner-demo">
           <div class="planner-header">
             <div>
-              <p class="eyebrow eyebrow--muted" style="margin-bottom: 0.35rem;">Interactive Week Strip · Choose a Posture</p>
+              <p class="eyebrow eyebrow--muted" style="margin-bottom: 0.35rem;">Interactive Week Strip · Pick a Posture</p>
               <h3 style="margin: 0; font-family: var(--font-editorial); font-size: 1.5rem; font-weight: 400;">
                 Seven days. No way to do it all.
               </h3>
@@ -663,222 +782,219 @@
           </div>
 
           <div class="week-strip" id="week-strip-grid" aria-live="polite"></div>
-
           <div class="planner-metrics" id="week-metrics-grid" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         Section 5: Honest Early Access & Road to 1.0
+         Section 5: ARCHIVAL PAPER RHYTHM BREAK — The Founding Scout Offer Stack
          =================================================================== -->
-    <section class="section" id="early-access" aria-labelledby="ea-heading">
+    <section class="section section--paper" id="founding-offer" aria-labelledby="offer-heading">
       <div class="container">
         <div class="reveal">
-          <p class="eyebrow">05 / Straight Talk · Early Access</p>
-          <h2 id="ea-heading" class="section-title">
-            One deep scouting life first. Zero half-baked modes.
+          <p class="paper-eyebrow">05 / Founding Scout Cohort · Wave 1 (Capped at 500)</p>
+          <h2 id="offer-heading" class="paper-title">
+            Join the Founding Scout Cohort—free before Steam launch.
           </h2>
-          <p class="subhead">
-            Strategy players have been burned by vague roadmaps before. Here is exactly what is playable on Day 1 of Early Access, and what we are building carefully on the road to 1.0.
+          <p class="paper-subhead">
+            We don’t want a passive newsletter list. We want 500 obsessive football-sim players in the room early to stress-test our scouting math, put their surname into the 22-country living world, and lock in Founding Early Access status.
           </p>
         </div>
 
-        <div class="ea-grid reveal">
-          <article class="ea-column ea-column--live">
-            <p class="eyebrow" style="margin-bottom: 0.45rem;">Included at Early Access Launch</p>
-            <h3>Youth Scout Early Access</h3>
-            <p class="prose" style="font-size: 0.92rem;">
-              A complete, self-contained starting identity built around grassroots fieldwork, epistemic uncertainty, and career-long consequences.
-            </p>
-            <ul class="ea-list">
-              <li><strong>Freelance Youth Scout Career:</strong> Start at the edge of the game with £2,000 runway and build your standing from municipal touchlines to academy rooms.</li>
-              <li><strong>Live Contextual Observation &amp; Reflection:</strong> Spend focus tokens across match passages, flag moments, and decide what evidence actually holds up.</li>
-              <li><strong>Structured Defensible Reports:</strong> Bind observations, source intel, role fit, risk flags, and conviction level into recommendations clubs judge you on.</li>
-              <li><strong>Relationships, Rival Heat &amp; Finances:</strong> Build trust with coaches and agents, outmaneuver competing scouts, manage training, tools, and travel costs.</li>
-              <li><strong>22-Country Living World &amp; Alumni Tracking:</strong> Players age, transfer, develop, and retire across decades—with automatic saves, backups, and desktop accessibility.</li>
+        <div class="offer-sheet reveal">
+          <div class="offer-sheet__head">
+            <span class="offer-sheet__meta">RECRUITMENT FILE #001 · FOUNDING SCOUT WAVE 1</span>
+            <span class="paper-stamp">FREE · LIMITED TO 500 SPOTS</span>
+          </div>
+
+          <div class="offer-grid">
+            <div class="offer-stack-col">
+              <ol class="offer-stack-list">
+                <li class="offer-item">
+                  <span class="offer-item__num">01</span>
+                  <div>
+                    <div class="offer-item__top">
+                      <h3 class="offer-item__title">Free Wave 1 Closed Playtest Key (PC · Mac · Linux)</h3>
+                      <span class="offer-item__tag">Included Free</span>
+                    </div>
+                    <p class="offer-item__desc">
+                      Play the full Freelance Youth Scout career weeks before Steam Early Access opens—live touchline observation, rival heat, dossiers, and multi-season alumni outcomes.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="offer-item">
+                  <span class="offer-item__num">02</span>
+                  <div>
+                    <div class="offer-item__top">
+                      <h3 class="offer-item__title">Put Your Surname in the 22-Country Living World</h3>
+                      <span class="offer-item__tag offer-item__tag--gold">Wave 1 Only</span>
+                    </div>
+                    <p class="offer-item__desc">
+                      Right after joining, submit an original surname (moderated &amp; fictionalized) to enter TalentScout’s official procedural pool—spawning as future 15-year-old prospects, rival scouts, or academy directors, plus your name in the Founding Scouts credits.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="offer-item">
+                  <span class="offer-item__num">03</span>
+                  <div>
+                    <div class="offer-item__top">
+                      <h3 class="offer-item__title">Founding Launch Discount Alert + All 3 Future Specializations Free</h3>
+                      <span class="offer-item__tag">Price Lock</span>
+                    </div>
+                    <p class="offer-item__desc">
+                      Get notified the hour Early Access goes live at our lowest launch-week price before 1.0 expansions raise the price. Early Access owners keep <strong>First Team Scout</strong>, <strong>Regional Expert</strong>, and <strong>Data Scout</strong> free as they ship.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="offer-item">
+                  <span class="offer-item__num">04</span>
+                  <div>
+                    <div class="offer-item__top">
+                      <h3 class="offer-item__title">Private Scout Room Access &amp; Direct Dev Loop</h3>
+                      <span class="offer-item__tag">Direct Input</span>
+                    </div>
+                    <p class="offer-item__desc">
+                      Wave 1 playtesters receive a direct invite to our private feedback room—your match-balance notes and career logs directly shape Early Access tuning.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="offer-claim-col">
+              <div>
+                <p class="paper-hand-note">
+                  “Drop your email below. Next screen lets you reserve your surname for the 22-country player pool in 10 seconds.”
+                </p>
+
+                <form
+                  id="offer-waitlist-form"
+                  data-waitlist-form="founding-offer"
+                  novalidate
+                  style="margin-top: 1.15rem; display: flex; flex-direction: column; gap: 0.7rem;"
+                >
+                  <input type="text" name="company_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                  <label for="offer-waitlist-email" class="mono-meta" style="color: var(--paper-ink-secondary); font-weight: 600;">
+                    YOUR EMAIL FOR WAVE 1 PLAYTEST &amp; STEAM LAUNCH
+                  </label>
+                  <input
+                    type="email"
+                    id="offer-waitlist-email"
+                    name="email"
+                    class="paper-input"
+                    placeholder="you@domain.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <button type="submit" class="btn btn--forest" style="width: 100%;">
+                    Claim Founding Scout Spot — Free
+                  </button>
+                  <p class="paper-status" data-waitlist-status role="status" aria-live="polite"></p>
+                  <div data-passport-slot hidden></div>
+                </form>
+              </div>
+
+              <div class="paper-promise">
+                <strong>The Touchline Promise</strong>
+                100% free to playtest · Single-player &amp; offline-first · Zero microtransactions · Zero paid day-1 DLC · Zero spam, 1-click unsubscribe anytime.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Positive Early Access Scope & Free 1.0 Expansion Row -->
+        <div class="roadmap-strip reveal">
+          <article class="roadmap-card">
+            <p class="paper-eyebrow" style="margin-bottom: 0.35rem;">Day 1 · Early Access Launch</p>
+            <h3>Master the Youth Scout Career First</h3>
+            <ul class="roadmap-list">
+              <li>Start freelance with £2,000 runway, working grassroots pitches, school matches, and cage football.</li>
+              <li>Live contextual match observation with focus tokens, fuzzy ranges, moment flagging, and conviction calls.</li>
+              <li>Coach/agent trust, rival scout heat, finances, training tools, and 22-country living alumni careers.</li>
             </ul>
           </article>
 
-          <article class="ea-column ea-column--road">
-            <p class="eyebrow eyebrow--amber" style="margin-bottom: 0.45rem;">Planned Milestones · Road to 1.0</p>
-            <h3>Expanding the Scouting Craft</h3>
-            <p class="prose" style="font-size: 0.92rem;">
-              Every new career path and specialization unlocks only when it meets the same depth, calibration, and reliability bar as Youth Scout.
-            </p>
-            <ul class="ea-list">
-              <li><strong>Three Additional Specializations:</strong> First Team Scout (tactical fit &amp; immediate squad impact), Regional Expert (territory networks), and Data Scout (recruitment analytics).</li>
-              <li><strong>Club-Employed Starts &amp; Challenge Careers:</strong> Begin inside a club’s recruitment department with board mandates, transfer budgets, and scenario careers.</li>
-              <li><strong>Day-One Genre Tooling Expansion:</strong> Dedicated shortlist/watchlist workspace, pre-report side-by-side prospect comparison, and expanded searchable archive.</li>
-              <li><strong>Expanded Portrait &amp; Narrative Variety:</strong> Broader multi-pack documentary portrait catalogs, deeper rival touchline drama, and community Data Mod tools.</li>
-              <li><strong>Steam Deck &amp; Global Localization:</strong> Full controller navigation, handheld layout polish, and multi-language support across major football markets.</li>
+          <article class="roadmap-card">
+            <p class="paper-eyebrow" style="margin-bottom: 0.35rem; color: var(--paper-stamp-gold);">Included Free on the Road to 1.0</p>
+            <h3>Three More Scouting Lives—Zero Extra Cost</h3>
+            <ul class="roadmap-list">
+              <li><strong>First Team Scout, Regional Expert &amp; Data Scout</strong> unlocked free for Early Access owners as each ships.</li>
+              <li>Club-employed recruitment starts with board mandates, transfer budgets, and dedicated shortlist/compare suites.</li>
+              <li>Steam Deck / gamepad polish, multi-language localization, expanded documentary portrait packs, and Data Mod tools.</li>
             </ul>
           </article>
         </div>
-
-        <p class="ea-honesty-note reveal">
-          <strong>Early Access promise:</strong> Early Access owners keep access to every specialization, club-start path, and 1.0 expansion as it ships—no paid day-one DLC, no always-online DRM, and transparent development updates driven by real careers.
-        </p>
-
-        <!-- Mid-page Callout #2: Coming Soon on Steam Launch Alert -->
-        <aside class="waitlist-callout waitlist-callout--sage reveal" id="ea-waitlist-banner" aria-labelledby="ea-callout-title">
-          <div>
-            <p class="eyebrow" style="margin: 0;">Coming Soon on Steam · Launch Notification</p>
-            <h3 id="ea-callout-title" class="waitlist-callout__title">
-              Be first through the turnstile when Steam opens.
-            </h3>
-            <p class="waitlist-callout__copy">
-              Get one direct note when our Steam store page, public demo, and Youth Scout Early Access go live—plus occasional devlogs on the road to 1.0.
-            </p>
-          </div>
-          <form class="waitlist-callout__form" id="ea-waitlist-form" data-waitlist-form="early-access-banner" novalidate>
-            <div class="dispatch-input-row">
-              <label for="ea-waitlist-email" class="skip-link">Email address</label>
-              <input
-                type="email"
-                id="ea-waitlist-email"
-                name="email"
-                class="dispatch-input"
-                placeholder="you@domain.com"
-                autocomplete="email"
-                required
-              />
-              <button type="submit" class="btn btn--primary">
-                Notify Me on Launch
-              </button>
-            </div>
-            <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite" style="min-height: 1.1rem;"></p>
-          </form>
-        </aside>
       </div>
     </section>
 
     <!-- ===================================================================
-         Section 6: Waitlist, Coming Soon on Steam & Straight-Talk FAQ
+         Section 6: Straight-Talk FAQ, System Requirements & Creator Preview
          =================================================================== -->
-    <section class="section section--alt" id="wishlist" aria-labelledby="wishlist-heading">
-      <div class="container">
-        <div class="cta-band reveal">
-          <div>
-            <p class="eyebrow">06 / Join the Touchline</p>
-            <h2 id="wishlist-heading" class="section-title">
-              Built for the scout who keeps the old notebook.
-            </h2>
-            <p class="subhead" style="margin-bottom: 1.5rem;">
-              TalentScout is coming soon to Steam for PC, macOS, and Linux. Join the waitlist to get launch alerts, closed playtest invitations, and behind-the-scenes dispatches as we build toward Early Access.
-            </p>
-            <div class="steam-coming-card">
-              <div>
-                <span class="steam-soon-inline">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2a10 10 0 0 0-9.95 9.05l5.35 2.21a2.84 2.84 0 0 1 1.6-.49l2.4-3.47v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.41 2.44a2.86 2.86 0 0 1-5.67.57L2.37 14.5A10 10 0 1 0 12 2Zm-3.16 14.3-1.22-.5a2.14 2.14 0 0 0 3.92.18 2.13 2.13 0 0 0-1.15-2.79l1.26.52a1.57 1.57 0 1 1-2.81 1.38Zm6.35-4.54a2.52 2.52 0 1 0-2.52-2.52 2.52 2.52 0 0 0 2.52 2.52Z"/>
-                  </svg>
-                  Coming Soon on Steam
-                </span>
-                <p class="mono-meta" style="margin: 0.3rem 0 0; color: var(--ink-muted);">
-                  Windows · macOS · Linux · Offline-First Single-Player
-                </p>
-              </div>
-              <a
-                href="https://store.steampowered.com/app/4455570/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--ghost btn--sm"
-                id="final-steam-link"
-              >
-                Steam Page &rarr;
-              </a>
-            </div>
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid reveal">
+        <div>
+          <p class="eyebrow eyebrow--muted">06 / Straight Answers</p>
+          <h2 id="faq-heading" class="section-title" style="margin-bottom: 1.4rem;">
+            Questions football-sim players ask first.
+          </h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Do I manage the team, pick tactics, or play matches?</summary>
+              <p>
+                No—and that is the whole hook. TalentScout is built exclusively around the scouting desk and the touchline. You choose where to travel, whom to watch, what clues to trust, and which academy directors to stake your reputation with.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Are player attributes and potential ratings genuinely hidden?</summary>
+              <p>
+                Yes. There are zero 5-star potential cheat bars and zero spoiler spreadsheets. Every reading arrives as a provisional range with confidence that tightens only through repeat watches, harder competition tiers, and your growing eye.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How does "Put Your Surname in the 22-Country World" work?</summary>
+              <p>
+                Right after joining the Wave 1 Founding Scout waitlist, you can optionally submit one surname (letters, hyphens, or apostrophes). After a quick moderation pass to keep the world grounded and copyright-clean, approved surnames join TalentScout’s official procedural pool so future prospects, coaches, and rival scouts carry them across saves.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Does TalentScout use real clubs or real players?</summary>
+              <p>
+                No. TalentScout simulates an original fictional football world across 22 countries—complete with grounded regional clubs, academies, youth competitions, and generated players who visually age through documentary portraits. Built-in Data Mod import/export lets the community customize databases for new saves.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I play completely offline on Windows, Mac, or Linux?</summary>
+              <p>
+                Yes. TalentScout is offline-first single-player with local saves, automatic backup generations, optional Steam Cloud sync, and built-in accessibility settings (full keyboard navigation, scalable text, high-contrast mode, color-vision presets, and reduced motion).
+              </p>
+            </details>
           </div>
-
-          <form
-            class="dispatch-form"
-            id="dispatch-form"
-            data-waitlist-form="bottom-dispatch"
-            novalidate
-            aria-labelledby="dispatch-heading"
-          >
-            <h3 id="dispatch-heading" style="margin: 0; font-family: var(--font-editorial); font-size: 1.38rem; font-weight: 400;">
-              Join the Waitlist &amp; Scout’s Dispatch
-            </h3>
-            <p class="prose" style="font-size: 0.88rem;">
-              Pick what you want in your inbox. One-click unsubscribe anytime, never shared.
-            </p>
-
-            <fieldset class="waitlist-prefs">
-              <legend>Update preferences</legend>
-              <label class="pref-check">
-                <input type="checkbox" name="pref" value="launch" checked />
-                <span>Steam &amp; EA launch</span>
-              </label>
-              <label class="pref-check">
-                <input type="checkbox" name="pref" value="playtest" checked />
-                <span>Closed playtests</span>
-              </label>
-              <label class="pref-check">
-                <input type="checkbox" name="pref" value="devlog" />
-                <span>Monthly devlogs</span>
-              </label>
-            </fieldset>
-
-            <label for="dispatch-email" class="mono-meta" style="color: var(--ink-muted);">Email address</label>
-            <div class="dispatch-input-row">
-              <input
-                type="email"
-                id="dispatch-email"
-                name="email"
-                class="dispatch-input"
-                placeholder="you@domain.com"
-                autocomplete="email"
-                required
-              />
-              <button type="submit" class="btn btn--primary" id="dispatch-submit">
-                Join Waitlist
-              </button>
-            </div>
-            <p class="dispatch-status" id="dispatch-status" data-waitlist-status role="status" aria-live="polite"></p>
-          </form>
         </div>
 
-        <div class="faq-grid reveal">
-          <div>
-            <p class="eyebrow eyebrow--muted" style="margin-bottom: 0.75rem;">Questions Football Sim Players Ask First</p>
-            <div class="faq-list">
-              <details class="faq-item" open>
-                <summary>Do I manage the team, pick tactics, or play matches?</summary>
-                <p>
-                  No—and that is the whole point. TalentScout is built exclusively around the scouting desk and the touchline. You choose where to travel, whom to watch, what evidence to trust, and which academy directors to stake your reputation with.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Are player attributes and potential ratings hidden?</summary>
-                <p>
-                  Yes. TalentScout never hands you a spoiler database or exact hidden potential numbers. Every reading arrives as a provisional range with confidence that tightens only through repeat watches, harder match contexts, and growing scouting skill.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Does it use real clubs or real players?</summary>
-                <p>
-                  No. TalentScout simulates an original fictional football world across 22 countries—complete with grounded regional clubs, youth competitions, academies, and procedurally generated players who age through documentary portraits. Built-in Data Mod import/export lets the community customize world databases for new saves.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>Can I play completely offline?</summary>
-                <p>
-                  Yes. TalentScout is offline-first single-player with local saves, automatic backup generations, and optional Steam Cloud sync when you’re online.
-                </p>
-              </details>
-              <details class="faq-item">
-                <summary>What accessibility features are built in?</summary>
-                <p>
-                  Full keyboard navigation, scalable typography, high-contrast mode, three color-vision presets, reduced-motion controls, and independent audio sliders are built directly into Settings.
-                </p>
-              </details>
-            </div>
-          </div>
+        <div class="sidebar-stack">
+          <aside class="creator-card" aria-labelledby="creator-heading">
+            <p class="eyebrow eyebrow--amber" style="margin-bottom: 0.35rem;">YouTube · Twitch · Press</p>
+            <h3 id="creator-heading">Cover football sims?</h3>
+            <p class="prose" style="font-size: 0.88rem; margin-bottom: 1.05rem;">
+              We’re reserving dedicated pre-launch preview keys and press kits for football-sim YouTubers, Twitch streamers, and journalists.
+            </p>
+            <button
+              type="button"
+              class="btn btn--amber btn--sm"
+              style="width: 100%;"
+              id="creator-key-btn"
+              data-open-waitlist="creator"
+            >
+              Request Creator Preview Key
+            </button>
+          </aside>
 
           <aside class="specs-card" aria-labelledby="specs-heading">
-            <p class="eyebrow eyebrow--muted" style="margin-bottom: 0.35rem;">Desktop Target</p>
+            <p class="eyebrow eyebrow--muted" style="margin-bottom: 0.35rem;">Coming Soon on Steam</p>
             <h3 id="specs-heading">System Requirements</h3>
             <dl class="specs-dl">
               <div>
@@ -887,7 +1003,7 @@
               </div>
               <div>
                 <dt>Processor</dt>
-                <dd>Modern Quad-Core (Rec.) / Dual-Core (Min.)</dd>
+                <dd>Quad-Core (Rec.) / Dual-Core (Min.)</dd>
               </div>
               <div>
                 <dt>Memory</dt>
@@ -902,8 +1018,8 @@
                 <dd>1 GB available space</dd>
               </div>
               <div>
-                <dt>Connection</dt>
-                <dd>Offline-first (optional Steam Cloud)</dd>
+                <dt>Mode</dt>
+                <dd>Offline-first single-player</dd>
               </div>
             </dl>
           </aside>
@@ -921,34 +1037,38 @@
         <div>
           <a href="#top" class="wordmark">Talent<span class="wordmark__accent">Scout</span></a>
           <p class="mono-meta" style="margin: 0.35rem 0 0; color: var(--ink-faint);">
-            The scout’s eye sees what others miss.
+            Not the manager. The eye that found them.
           </p>
         </div>
 
         <ul class="footer-links">
-          <li><a href="#premise">The Craft</a></li>
-          <li><a href="#try-watch">Playable Slice</a></li>
-          <li><a href="#follow-career">Career Memory</a></li>
-          <li><a href="#early-access">Early Access</a></li>
-          <li><a href="#wishlist">Join Waitlist</a></li>
+          <li><a href="#contrast">Why Scouting</a></li>
+          <li><a href="#try-watch">60-Sec Eye Test</a></li>
+          <li><a href="#follow-career">10-Year Reckoning</a></li>
+          <li><a href="#founding-offer">Founding Offer</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li>
-            <a href="https://store.steampowered.com/app/4455570/" target="_blank" rel="noopener noreferrer">
-              Coming Soon on Steam
-            </a>
+            <button type="button" class="footer-link-btn" data-open-waitlist="creator">
+              Creators &amp; Press
+            </button>
           </li>
-          <li><a href="mailto:dev@talentscout.game">Press &amp; Contact</a></li>
+          <li>
+            <button type="button" class="footer-link-btn" data-open-waitlist="footer" style="color: var(--sage);">
+              Join Wave 1 Playtest
+            </button>
+          </li>
         </ul>
       </div>
 
       <div class="footer-legal">
-        <span>&copy; 2026 TalentScout Games. All fictional clubs, competitions, and prospects.</span>
-        <span>Coming Soon on Steam · Single-Player Football Scouting Career Simulation · PC / macOS / Linux</span>
+        <span>&copy; 2026 TalentScout Games. Original fictional clubs, competitions, and prospects.</span>
+        <span>Coming Soon on Steam · Single-Player Football Scouting Career Sim · PC / macOS / Linux</span>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       Accessible Join Waitlist Modal (Triggered from Sticky Header / Mobile)
+       Accessible Founding Scout & Creator Preview Modal
        ===================================================================== -->
   <div
     class="waitlist-modal-backdrop"
@@ -965,9 +1085,9 @@
     >
       <div class="waitlist-modal__head">
         <div>
-          <p class="eyebrow" style="margin: 0 0 0.35rem;">Coming Soon on Steam · Youth Scout Early Access</p>
+          <p class="eyebrow" id="waitlist-modal-eyebrow" style="margin: 0 0 0.3rem;">Founding Scout Cohort · Wave 1 (500 Spots)</p>
           <h2 id="waitlist-modal-title" style="margin: 0; font-family: var(--font-editorial); font-size: 1.65rem; font-weight: 400; line-height: 1.15;">
-            Join the TalentScout Waitlist
+            Claim Your Wave 1 Playtest Spot
           </h2>
         </div>
         <button
@@ -980,8 +1100,8 @@
         </button>
       </div>
 
-      <p id="waitlist-modal-desc" class="prose" style="font-size: 0.92rem; margin-bottom: 1.15rem;">
-        Be first to know when Steam wishlists go live, get invited to closed Youth Scout playtest waves, and receive occasional dispatches from development.
+      <p id="waitlist-modal-desc" class="prose" style="font-size: 0.9rem; margin-bottom: 1.05rem;">
+        Get free Wave 1 closed playtest access before Steam launch, put your surname in the 22-country living world, and lock in the Founding Early Access launch alert.
       </p>
 
       <form
@@ -990,21 +1110,39 @@
         data-waitlist-form="modal"
         novalidate
       >
-        <fieldset class="waitlist-prefs" style="margin-bottom: 0.65rem;">
+        <input type="text" name="company_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <fieldset class="waitlist-prefs" id="modal-prefs-fieldset">
           <legend>Update preferences</legend>
           <label class="pref-check">
-            <input type="checkbox" name="pref" value="launch" checked />
-            <span>Steam &amp; EA launch</span>
+            <input type="checkbox" name="pref" value="playtest" checked />
+            <span>Wave 1 Playtest</span>
           </label>
           <label class="pref-check">
-            <input type="checkbox" name="pref" value="playtest" checked />
-            <span>Closed playtests</span>
+            <input type="checkbox" name="pref" value="launch" checked />
+            <span>Steam Launch Alert</span>
           </label>
           <label class="pref-check">
             <input type="checkbox" name="pref" value="devlog" />
-            <span>Monthly devlogs</span>
+            <span>Devlogs</span>
+          </label>
+          <label class="pref-check">
+            <input type="checkbox" name="pref" value="creator" id="modal-creator-check" />
+            <span>Creator / Press Key</span>
           </label>
         </fieldset>
+
+        <div id="modal-creator-field" hidden style="display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.4rem;">
+          <label for="modal-creator-channel" class="mono-meta" style="color: var(--amber);">
+            YouTube / Twitch / Publication URL or Handle
+          </label>
+          <input
+            type="text"
+            id="modal-creator-channel"
+            name="creatorChannel"
+            class="dispatch-input"
+            placeholder="https://youtube.com/@yourchannel"
+          />
+        </div>
 
         <label for="modal-waitlist-email" class="mono-meta" style="color: var(--ink-muted);">Email address</label>
         <div class="dispatch-input-row">
@@ -1017,11 +1155,12 @@
             autocomplete="email"
             required
           />
-          <button type="submit" class="btn btn--primary">
-            Join Waitlist
+          <button type="submit" class="btn btn--primary" id="modal-submit-btn">
+            Claim Wave 1 Spot
           </button>
         </div>
-        <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite" style="margin-top: 0.35rem;"></p>
+        <p class="dispatch-status" data-waitlist-status role="status" aria-live="polite" style="margin-top: 0.3rem;"></p>
+        <div data-passport-slot hidden></div>
       </form>
     </div>
   </div>

@@ -1,9 +1,9 @@
 /**
  * Vercel Serverless Function — POST /api/waitlist
  *
- * Zero-dependency waitlist signup handler supporting 5 mailing providers via
- * Vercel Environment Variables (no code changes needed — add keys in Vercel
- * Project Settings -> Environment Variables and redeploy):
+ * Zero-dependency waitlist & Founding Scout Cohort handler supporting 5 mailing
+ * providers via Vercel Environment Variables (no code changes needed — add keys
+ * in Vercel Project Settings -> Environment Variables and redeploy):
  *
  *   1. Resend Audiences : RESEND_API_KEY + RESEND_AUDIENCE_ID
  *   2. Buttondown       : BUTTONDOWN_API_KEY
@@ -11,14 +11,22 @@
  *   4. Kit (ConvertKit) : KIT_API_KEY (+ optional KIT_FORM_ID)
  *   5. Generic Webhook  : WAITLIST_WEBHOOK_URL (Formspree, Zapier, Make, n8n, Google Apps Script, Slack)
  *
- * If none are configured yet, signups are validated and written as structured
- * JSON to Vercel Function Logs so the site works cleanly out of the box.
+ * Captures Founding Scout offer metadata:
+ *   - interests      : launch | playtest | devlog | creator
+ *   - worldSurname   : optional surname submitted for the 22-country procedural pool
+ *   - creatorChannel : optional YouTube / Twitch / press channel URL or handle
+ *   - scoutScore     : optional 60-Second Scout's Eye Test result
+ *   - utm            : optional utm_source / utm_medium / utm_campaign / utm_content / referrer
+ *
+ * If no external provider env var is configured yet, signups are validated and
+ * emitted as structured JSON in Vercel Function Logs so the site works out of the box.
  */
 
-const ALLOWED_INTERESTS = new Set(["launch", "playtest", "devlog"]);
+const ALLOWED_INTERESTS = new Set(["launch", "playtest", "devlog", "creator"]);
+const ALLOWED_ACTIONS = new Set(["signup", "claim_surname"]);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 12;
+const RATE_LIMIT_MAX = 16;
 
 const ipBuckets = new Map();
 
@@ -48,6 +56,29 @@ function normalizeBody(rawBody) {
   return {};
 }
 
+function cleanShortText(val, maxLen) {
+  if (typeof val !== "string") return "";
+  return val.replace(/[\r\n\t]+/g, " ").trim().slice(0, maxLen);
+}
+
+function sanitizeWorldSurname(val) {
+  const cleaned = cleanShortText(val, 32)
+    .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, "")
+    .replace(/^[' -]+|[' -]+$/g, "");
+  return cleaned.length >= 2 ? cleaned : "";
+}
+
+function sanitizeUtm(rawUtm) {
+  if (!rawUtm || typeof rawUtm !== "object") return {};
+  const keys = ["source", "medium", "campaign", "content", "referrer"];
+  const out = {};
+  for (const k of keys) {
+    const cleaned = cleanShortText(rawUtm[k], 96);
+    if (cleaned) out[k] = cleaned;
+  }
+  return out;
+}
+
 async function forwardToResend(entry, env, fetchImpl) {
   const res = await fetchImpl(
     `https://api.resend.com/audiences/${encodeURIComponent(env.RESEND_AUDIENCE_ID)}/contacts`,
@@ -59,6 +90,7 @@ async function forwardToResend(entry, env, fetchImpl) {
       },
       body: JSON.stringify({
         email: entry.email,
+        last_name: entry.worldSurname || undefined,
         unsubscribed: false,
       }),
     },
@@ -73,6 +105,10 @@ async function forwardToResend(entry, env, fetchImpl) {
 }
 
 async function forwardToButtondown(entry, env, fetchImpl) {
+  const tags = ["talentscout", "founding-wave-1", `source:${entry.source}`, ...entry.interests];
+  if (entry.worldSurname) tags.push("world-surname-claimed");
+  if (entry.utm?.source) tags.push(`utm:${entry.utm.source.slice(0, 32)}`);
+
   const res = await fetchImpl("https://api.buttondown.com/v1/subscribers", {
     method: "POST",
     headers: {
@@ -81,10 +117,18 @@ async function forwardToButtondown(entry, env, fetchImpl) {
     },
     body: JSON.stringify({
       email_address: entry.email,
-      tags: ["talentscout", `source:${entry.source}`, ...entry.interests],
+      tags,
       metadata: {
         source: entry.source,
+        action: entry.action,
         interests: entry.interests.join(","),
+        world_surname: entry.worldSurname || "",
+        creator_channel: entry.creatorChannel || "",
+        scout_score: entry.scoutScore || "",
+        utm_source: entry.utm?.source || "",
+        utm_medium: entry.utm?.medium || "",
+        utm_campaign: entry.utm?.campaign || "",
+        referrer: entry.utm?.referrer || "",
       },
     }),
   });
@@ -102,8 +146,14 @@ async function forwardToButtondown(entry, env, fetchImpl) {
 }
 
 async function forwardToLoops(entry, env, fetchImpl) {
-  const res = await fetchImpl("https://app.loops.so/api/v1/contacts/create", {
-    method: "POST",
+  const endpoint =
+    entry.action === "claim_surname"
+      ? "https://app.loops.so/api/v1/contacts/update"
+      : "https://app.loops.so/api/v1/contacts/create";
+  const method = entry.action === "claim_surname" ? "PUT" : "POST";
+
+  const res = await fetchImpl(endpoint, {
+    method,
     headers: {
       Authorization: `Bearer ${env.LOOPS_API_KEY}`,
       "Content-Type": "application/json",
@@ -111,10 +161,16 @@ async function forwardToLoops(entry, env, fetchImpl) {
     body: JSON.stringify({
       email: entry.email,
       source: `talentscout-web:${entry.source}`,
-      userGroup: "waitlist",
+      userGroup: entry.interests.includes("creator") ? "creator-preview" : "founding-wave-1",
       wantsLaunch: entry.interests.includes("launch"),
       wantsPlaytest: entry.interests.includes("playtest"),
       wantsDevlog: entry.interests.includes("devlog"),
+      wantsCreatorKey: entry.interests.includes("creator"),
+      worldSurname: entry.worldSurname || undefined,
+      creatorChannel: entry.creatorChannel || undefined,
+      scoutScore: entry.scoutScore || undefined,
+      utmSource: entry.utm?.source || undefined,
+      utmCampaign: entry.utm?.campaign || undefined,
     }),
   });
   if (res.status === 409) {
@@ -139,6 +195,11 @@ async function forwardToKit(entry, env, fetchImpl) {
       fields: {
         source: entry.source,
         interests: entry.interests.join(","),
+        world_surname: entry.worldSurname || "",
+        creator_channel: entry.creatorChannel || "",
+        scout_score: entry.scoutScore || "",
+        utm_source: entry.utm?.source || "",
+        utm_campaign: entry.utm?.campaign || "",
       },
     }),
   });
@@ -243,6 +304,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "Please enter a valid email address." });
   }
 
+  const rawAction = typeof body.action === "string" ? body.action.trim() : "signup";
+  const action = ALLOWED_ACTIONS.has(rawAction) ? rawAction : "signup";
+
   const rawSource = typeof body.source === "string" ? body.source.trim().slice(0, 48) : "web";
   const source = /^[a-z0-9_-]+$/i.test(rawSource) ? rawSource : "web";
 
@@ -250,10 +314,27 @@ export default async function handler(req, res) {
   const interests = [...new Set(rawInterests.filter((v) => typeof v === "string" && ALLOWED_INTERESTS.has(v)))];
   if (interests.length === 0) interests.push("launch", "playtest");
 
+  const worldSurname = sanitizeWorldSurname(body.worldSurname);
+  if (action === "claim_surname" && !worldSurname) {
+    return res.status(400).json({
+      ok: false,
+      error: "Please enter a surname of 2–32 letters (e.g. Callaghan, Osei, Novak).",
+    });
+  }
+
+  const creatorChannel = cleanShortText(body.creatorChannel, 160);
+  const scoutScore = cleanShortText(body.scoutScore, 120);
+  const utm = sanitizeUtm(body.utm);
+
   const entry = {
+    action,
     email,
     source,
     interests,
+    worldSurname,
+    creatorChannel,
+    scoutScore,
+    utm,
     submittedAt: new Date().toISOString(),
   };
 
@@ -261,7 +342,9 @@ export default async function handler(req, res) {
     const result = await processWaitlistSignup(entry);
     return res.status(200).json({
       ok: true,
+      action,
       email,
+      worldSurname: worldSurname || undefined,
       provider: result.provider,
       alreadySubscribed: result.alreadySubscribed,
     });

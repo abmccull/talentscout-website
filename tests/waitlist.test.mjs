@@ -73,14 +73,21 @@ test("silently filters honeypot bot submissions", async () => {
   assert.equal(res.result.jsonBody.provider, "filtered");
 });
 
-test("accepts valid signup with zero-config vercel-logs fallback", async () => {
+test("accepts valid signup with UTM attribution, creator channel, and scoutScore", async () => {
   resetRateLimitBuckets();
   const res = mockRes();
   await handler(
     {
       method: "POST",
       headers: { "x-forwarded-for": "10.0.0.4" },
-      body: { email: "Scout@Touchline.CO.UK", source: "hero", interests: ["launch", "devlog", "invalid"] },
+      body: {
+        email: "Scout@Touchline.CO.UK",
+        source: "hero",
+        interests: ["launch", "playtest", "creator", "invalid"],
+        creatorChannel: "https://youtube.com/@TouchlineTactics",
+        scoutScore: "Bramwell: Invite Trial | 92% Sharp Eye",
+        utm: { source: "reddit", medium: "organic", campaign: "fm_thread" },
+      },
     },
     res,
   );
@@ -90,11 +97,51 @@ test("accepts valid signup with zero-config vercel-logs fallback", async () => {
   assert.equal(res.result.jsonBody.provider, "vercel-logs");
 });
 
-test("forwards cleanly to Resend, Buttondown, Loops, Kit, and generic Webhook based on env vars", async () => {
+test("validates and accepts Founding Scout claim_surname updates", async () => {
+  resetRateLimitBuckets();
+  const resEmpty = mockRes();
+  await handler(
+    {
+      method: "POST",
+      headers: { "x-forwarded-for": "10.0.0.5" },
+      body: {
+        action: "claim_surname",
+        email: "scout@touchline.co.uk",
+        worldSurname: "!!!",
+      },
+    },
+    resEmpty,
+  );
+  assert.equal(resEmpty.result.statusCode, 400);
+
+  const resGood = mockRes();
+  await handler(
+    {
+      method: "POST",
+      headers: { "x-forwarded-for": "10.0.0.6" },
+      body: {
+        action: "claim_surname",
+        email: "scout@touchline.co.uk",
+        worldSurname: "O'Callaghan-99",
+      },
+    },
+    resGood,
+  );
+  assert.equal(resGood.result.statusCode, 200);
+  assert.equal(resGood.result.jsonBody.worldSurname, "O'Callaghan");
+  assert.equal(resGood.result.jsonBody.action, "claim_surname");
+});
+
+test("forwards cleanly to Resend, Buttondown, Loops (create & update), Kit, and generic Webhook", async () => {
   const entry = {
+    action: "signup",
     email: "scout@example.com",
-    source: "playtest-strip",
+    source: "founding-offer",
     interests: ["launch", "playtest"],
+    worldSurname: "Bramwell",
+    creatorChannel: "",
+    scoutScore: "92% Sharp Eye",
+    utm: { source: "reddit", campaign: "launch_wave1" },
     submittedAt: "2026-11-28T00:00:00.000Z",
   };
 
@@ -120,13 +167,29 @@ test("forwards cleanly to Resend, Buttondown, Loops, Kit, and generic Webhook ba
   assert.equal(bdResult.provider, "buttondown");
   assert.equal(bdResult.alreadySubscribed, true);
 
-  // Loops
+  // Loops create
   const loopsResult = await processWaitlistSignup(
     entry,
     { LOOPS_API_KEY: "lp_test" },
     async () => ({ ok: true, status: 200 }),
   );
   assert.equal(loopsResult.provider, "loops");
+
+  // Loops claim_surname uses PUT /contacts/update
+  let loopsMethod = "";
+  let loopsUrl = "";
+  const loopsUpdate = await processWaitlistSignup(
+    { ...entry, action: "claim_surname" },
+    { LOOPS_API_KEY: "lp_test" },
+    async (url, opts) => {
+      loopsUrl = url;
+      loopsMethod = opts.method;
+      return { ok: true, status: 200 };
+    },
+  );
+  assert.equal(loopsUpdate.provider, "loops");
+  assert.equal(loopsMethod, "PUT");
+  assert.match(loopsUrl, /contacts\/update$/);
 
   // Kit with form ID
   const kitCalls = [];
