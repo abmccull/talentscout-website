@@ -20,7 +20,7 @@ Official pre-launch marketing website and **Wave 1 Founding Scout Cohort** funne
 
 ### Option 1 — Import Directly in Vercel (Recommended)
 1. Open [vercel.com/new](https://vercel.com/new) and import `abmccull/talentscout-website`.
-2. Leave **Framework Preset** as `Other` and **Build Command** / **Output Directory** empty (Vercel automatically serves static root files and deploys `api/waitlist.js` at `/api/waitlist`).
+2. Leave **Framework Preset** as `Other`. `vercel.json` runs `npm run build` and publishes the static `dist/` output, while `api/waitlist.js` stays available at `/api/waitlist`.
 3. Click **Deploy**.
 
 ### Option 2 — Connect Your Marketing List Provider (Zero Code Changes)
