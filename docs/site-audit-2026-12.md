@@ -24,7 +24,7 @@ No open pull requests existed when this pass started, so the whole marketing sit
 | No structured data. | High | JSON-LD `@graph` for `WebSite`, `Organization`, `VideoGame`, and `FAQPage`. The CSP allows that exact inline block by SHA-256 hash. |
 | `robots.txt` did not advertise a sitemap. No `sitemap.xml`. | High | Sitemap with the homepage URL; robots now points at it. `/api/` stays disallowed. |
 | Favicon was only a data-URI SVG, so crawlers and home-screen icons had no file. | Medium | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, and `site.webmanifest`. |
-| No `theme-color`, robots directives, or 404. | Medium | Theme color, `index, follow` with large image preview, and an accessible `404.html`. |
+| No `theme-color`, robots directives, or 404. | Medium | Theme color, `index, follow` with large image preview, and an accessible `404.html`. The error page loads `/styles.css` so nested missing URLs stay styled. |
 
 ### Accessibility (WCAG 2.2 AA)
 

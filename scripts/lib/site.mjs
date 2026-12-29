@@ -61,6 +61,10 @@ export function collectHtmlIssues(html, { file = "index.html" } = {}) {
     }
   }
 
+  if (file === "404.html" && !html.includes('href="/styles.css"')) {
+    issues.push(`${file}: stylesheet must be root-relative so nested missing URLs stay styled`);
+  }
+
   const emailInputs = [...html.matchAll(/<input\b[^>]*type="email"[^>]*>/g)];
   for (const [tag] of emailInputs) {
     const id = tag.match(/\bid="([^"]+)"/)?.[1];

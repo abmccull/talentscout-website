@@ -18,6 +18,7 @@ test("robots and sitemap are published for the production origin", () => {
   assert.match(sitemap, /<loc>https:\/\/talentscout-website-alpha\.vercel\.app\/<\/loc>/);
   assert.equal(fileExists("404.html"), true);
   assert.equal(fileExists("site.webmanifest"), true);
+  assert.match(readRoot("404.html"), /href="\/styles\.css"/);
 });
 
 test("CSP allows the inline JSON-LD block by hash", () => {
