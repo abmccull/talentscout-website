@@ -42,4 +42,12 @@ All forms and surname reservations POST to `/api/waitlist` (including `worldSurn
 
 ```bash
 npm test
+npm run lint
+npm run typecheck
+npm run build
+npm run lh
 ```
+
+CI runs lint, typecheck, unit tests, a static `dist/` build, and Lighthouse-style SEO/accessibility/performance budgets. See `docs/site-audit-2026-12.md` for the December 2026 SEO, WCAG 2.2 AA, and Core Web Vitals pass.
+
+If the production hostname changes, update the canonical origin in `index.html`, `robots.txt`, `sitemap.xml`, `404.html`, and `scripts/lib/site.mjs`.

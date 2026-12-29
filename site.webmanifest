@@ -1,0 +1,27 @@
+{
+  "name": "TalentScout",
+  "short_name": "TalentScout",
+  "description": "Football scouting career simulation. Coming soon on Steam for PC, macOS, and Linux.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0f0c",
+  "theme_color": "#0b0f0c",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

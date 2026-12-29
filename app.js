@@ -54,6 +54,26 @@
       .replace(/'/g, "&#39;");
   }
 
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function getFocusable(container) {
+    if (!container) return [];
+    return [...container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    )].filter((el) => !el.hasAttribute("hidden") && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length > 0);
+  }
+
+  function setPageInert(isInert) {
+    ["top", "main-content", "site-footer"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isInert) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+
   // =========================================================================
   // 1. INTERACTIVE ABOVE-THE-FOLD HERO DOSSIER PREVIEW
   // =========================================================================
@@ -745,7 +765,9 @@
         activeDossierKey = inspectKey;
         activeAgeIndex = 3; // Age 27 reckoning
         renderDossier();
-        document.getElementById("follow-career")?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("follow-career")?.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
       }
     });
 
@@ -957,8 +979,19 @@
     if (slider) slider.value = String(activeAgeIndex);
 
     document.querySelectorAll(".dossier-tab").forEach((tab) => {
-      tab.setAttribute("aria-selected", String(tab.getAttribute("data-dossier") === activeDossierKey));
+      const selected = tab.getAttribute("data-dossier") === activeDossierKey;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
     });
+
+    const panel = document.getElementById("dossier-stage");
+    const activeTab = document.querySelector(`.dossier-tab[data-dossier="${activeDossierKey}"]`);
+    if (panel && activeTab) panel.setAttribute("aria-labelledby", activeTab.id);
+
+    if (slider) {
+      slider.setAttribute("aria-valuenow", String(activeAgeIndex));
+      slider.setAttribute("aria-valuetext", `Age ${age}`);
+    }
 
     document.querySelectorAll(".age-stop").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-age-idx")) === activeAgeIndex));
@@ -966,12 +999,43 @@
   }
 
   function initDossierDemo() {
-    document.querySelectorAll(".dossier-tab").forEach((tab) => {
+    const tabs = [...document.querySelectorAll(".dossier-tab")];
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         activeDossierKey = tab.getAttribute("data-dossier") || "alder";
         activeAgeIndex = 3; // Always land on the dramatic Age 27 Reckoning!
         renderDossier();
       });
+    });
+
+    document.querySelector(".dossier-selector")?.addEventListener("keydown", (event) => {
+      const currentIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      if (currentIndex < 0) return;
+      let nextIndex = currentIndex;
+      switch (event.key) {
+        case "ArrowRight":
+        case "ArrowDown":
+          nextIndex = (currentIndex + 1) % tabs.length;
+          break;
+        case "ArrowLeft":
+        case "ArrowUp":
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      activeDossierKey = nextTab.getAttribute("data-dossier") || "alder";
+      activeAgeIndex = 3;
+      renderDossier();
+      nextTab.focus();
     });
 
     document.querySelectorAll(".age-stop").forEach((btn) => {
@@ -1096,19 +1160,33 @@
     const drawer = document.getElementById("mobile-drawer");
     if (!menuBtn || !drawer) return;
 
-    menuBtn.addEventListener("click", () => {
-      const open = drawer.classList.toggle("is-open");
+    function setDrawerOpen(open) {
+      drawer.classList.toggle("is-open", open);
       drawer.hidden = !open;
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      if (open) {
+        const firstLink = drawer.querySelector("a");
+        firstLink?.focus();
+      }
+    }
+
+    menuBtn.addEventListener("click", () => {
+      setDrawerOpen(drawer.hidden);
     });
 
     drawer.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
-        drawer.classList.remove("is-open");
-        drawer.hidden = true;
-        menuBtn.setAttribute("aria-expanded", "false");
+        setDrawerOpen(false);
       });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !drawer.hidden) {
+        event.preventDefault();
+        setDrawerOpen(false);
+        menuBtn.focus();
+      }
     });
   }
 
@@ -1343,17 +1421,38 @@
       applyModalMode(mode);
       backdrop.hidden = false;
       document.body.style.overflow = "hidden";
-      modalEmail?.focus();
+      setPageInert(true);
+      const saved = readSavedWaitlist();
+      if (saved?.email && modalEmail && !modalEmail.value) {
+        modalEmail.value = saved.email;
+      }
+      (modalEmail || document.getElementById("waitlist-modal"))?.focus();
     }
 
     function closeModal() {
       if (!backdrop || backdrop.hidden) return;
       backdrop.hidden = true;
       document.body.style.overflow = "";
+      setPageInert(false);
       if (lastTrigger && typeof lastTrigger.focus === "function") {
         lastTrigger.focus();
       }
     }
+
+    backdrop?.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab" || backdrop.hidden) return;
+      const focusable = getFocusable(document.getElementById("waitlist-modal"));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
     document.querySelectorAll("[data-open-waitlist]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1444,6 +1543,9 @@
     const existing = readSavedWaitlist();
     if (existing?.email) {
       syncJoinedStateAcrossPage(existing);
+      document.querySelectorAll('input[type="email"]').forEach((input) => {
+        if (!input.value) input.value = existing.email;
+      });
     }
 
     forms.forEach((form) => {
@@ -1463,9 +1565,12 @@
         if (!valid) {
           status.textContent = "Please enter a valid email address so we can send your Wave 1 playtest key.";
           status.classList.add("is-error");
+          emailInput.setAttribute("aria-invalid", "true");
           emailInput.focus();
           return;
         }
+
+        emailInput.removeAttribute("aria-invalid");
 
         const checkedPrefs = [...form.querySelectorAll('input[name="pref"]:checked')].map((c) => c.value);
         const interests = checkedPrefs.length > 0 ? checkedPrefs : ["launch", "playtest"];

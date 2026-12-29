@@ -8,6 +8,11 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs",
+    "lh": "node scripts/lighthouse-check.mjs",
+    "typecheck": "node --check app.js && node --check api/waitlist.js && node --check scripts/lint.mjs && node --check scripts/build.mjs && node --check scripts/lighthouse-check.mjs",
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run lh"
   }
 }
