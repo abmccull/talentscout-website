@@ -20,7 +20,7 @@ Official pre-launch marketing website and **Wave 1 Founding Scout Cohort** funne
 
 ### Option 1 — Import Directly in Vercel (Recommended)
 1. Open [vercel.com/new](https://vercel.com/new) and import `abmccull/talentscout-website`.
-2. Leave **Framework Preset** as `Other` and **Build Command** / **Output Directory** empty (Vercel automatically serves static root files and deploys `api/waitlist.js` at `/api/waitlist`).
+2. Leave **Framework Preset** as `Other`. `vercel.json` runs `npm run build` and publishes the static `dist/` output, while `api/waitlist.js` stays available at `/api/waitlist`.
 3. Click **Deploy**.
 
 ### Option 2 — Connect Your Marketing List Provider (Zero Code Changes)
@@ -42,4 +42,12 @@ All forms and surname reservations POST to `/api/waitlist` (including `worldSurn
 
 ```bash
 npm test
+npm run lint
+npm run typecheck
+npm run build
+npm run lh
 ```
+
+CI runs lint, typecheck, unit tests, a static `dist/` build, and Lighthouse-style SEO/accessibility/performance budgets. See `docs/site-audit-2026-12.md` for the December 2026 SEO, WCAG 2.2 AA, and Core Web Vitals pass.
+
+If the production hostname changes, update the canonical origin in `index.html`, `robots.txt`, `sitemap.xml`, `404.html`, and `scripts/lib/site.mjs`.

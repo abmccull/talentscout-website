@@ -1,7 +1,10 @@
 .DS_Store
 .vercel
 node_modules
+dist
 .env
 .env.local
 .env.*.local
 *.log
+.lighthouseci
+.playwright-mcp
